@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>Luyện tập N5: cụm danh từ và chia động từ</title>
 <style>
   :root {
@@ -21,7 +21,7 @@
   body {
     margin: 0;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Noto Sans JP", sans-serif;
-    background: var(--bg);
+    background: #f6f7f9;
     color: var(--ink);
     line-height: 1.5;
     font-size: 15px;
@@ -30,24 +30,24 @@
   rt { font-size: 0.54em; color: var(--muted); font-weight: 400; }
   body.no-furi rt, body.no-furi .vf { visibility: hidden; }
 
-  .wrap { width: 100%; max-width: 1120px; margin: 0 auto; padding: 10px 10px 36px; }
+  .wrap { width: 100%; max-width: 820px; margin: 0 auto; padding: 0 16px 40px; }
 
   header {
     position: sticky;
     top: 0;
     z-index: 20;
-    background: #fff;
-    border-bottom: 2px solid var(--line);
-    padding: 10px 12px;
-    margin: -10px -10px 14px;
+    background: rgba(255,255,255,0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid #e5e7eb;
+    padding: 0 16px;
+    margin: 0 -16px 20px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 8px;
-    flex-wrap: wrap;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+    gap: 16px;
+    min-height: 54px;
   }
-  header b { font-size: 16px; cursor: pointer; white-space: nowrap; }
+  header b { font-size: 15.5px; cursor: pointer; white-space: nowrap; }
   nav { display: flex; gap: 6px; flex-wrap: wrap; }
   .link-btn {
     border: 1px solid var(--line);
@@ -262,6 +262,8 @@
     font-weight: 700;
     background: #eef2ff;
     color: #1e3a8a;
+    white-space: nowrap;
+    flex: 0 0 auto;
   }
   .pill.g { background: #ecfdf5; color: #065f46; }
   .pill.r { background: #fef2f2; color: #991b1b; }
@@ -293,23 +295,121 @@
   .flip-arrow { font-size: 20px; font-weight: 700; color: var(--muted); }
   .k-old { color: #991b1b; font-weight: 700; text-decoration: underline; }
   .k-new { color: #065f46; font-weight: 700; background: #ecfdf5; padding: 0 4px; border-radius: 3px; }
+  .k-steps { margin: 6px 0 0; padding-left: 18px; font-size: 13.5px; }
+  .k-steps li { margin-bottom: 5px; }
+  .k-alert {
+    margin-top: 10px;
+    padding: 9px 11px;
+    border-radius: 6px;
+    border-left: 3px solid #b45309;
+    background: #fffbeb;
+    font-size: 13px;
+    color: #451a03;
+  }
 
+  /* Box + Arrow visual system */
+  .box-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 10px; }
+  .box-grid.three { grid-template-columns: repeat(3, 1fr); }
+  .box-grid.four { grid-template-columns: repeat(4, 1fr); }
+  .flow-card {
+    border: 1px solid #cfd5e2;
+    border-radius: 10px;
+    padding: 11px 12px;
+    background: #fcfdff;
+    min-width: 0;
+  }
+  .flow-card.warn { border-color: #f5c2c7; background: #fffafa; }
+  .flow-card.ok { border-color: #b7e4c7; background: #f8fffb; }
+  .flow-card.acc { border-color: #bfdbfe; background: #f5f9ff; }
+  .flow-title { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 13.5px; font-weight: 700; margin-bottom: 8px; }
+  .flow-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin: 5px 0; }
+  .flow-col { display: flex; flex-direction: column; align-items: stretch; gap: 6px; }
+  .flow-down { text-align: center; color: var(--accent); font-weight: 800; font-size: 16px; line-height: 1; }
+  .b-step {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 9px;
+    border-radius: 8px;
+    border: 1px solid #cfd5e2;
+    background: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.35;
+    max-width: 100%;
+    flex-wrap: wrap;
+  }
+  .b-step.in { background: #f3f4f6; border-color: #d1d5db; }
+  .b-step.acc { background: #eff6ff; border-color: #93c5fd; color: #1e3a8a; }
+  .b-step.ok { background: #ecfdf5; border-color: #86efac; color: #065f46; }
+  .b-step.bad { background: #fef2f2; border-color: #fca5a5; color: #991b1b; }
+  .b-arr { color: var(--accent); font-weight: 800; font-size: 16px; flex: 0 0 auto; }
+  .chip-mini-list { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+  .chip-mini { font-size: 12.5px; background: #fff; border: 1px solid #d4d9e2; border-radius: 7px; padding: 3px 8px; }
+  .ex-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin: 10px 0; }
+  .ex-box {
+    border: 1px solid #d4d9e2;
+    border-radius: 9px;
+    padding: 9px 10px;
+    background: #fff;
+  }
+  .ex-main { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; font-size: 15px; font-weight: 700; }
+  .ex-sub { font-size: 12.5px; color: var(--muted); margin-top: 4px; }
+  .ex-hints { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 5px; }
+  .ex-hint { font-size: 11.5px; background: #f4f6fa; border: 1px solid #e1e5ed; border-radius: 6px; padding: 2px 6px; color: #374151; }
+  .ex-hint b { color: var(--ink); }
+  .vocab-head { font-size: 12px; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: 0.03em; margin-bottom: 4px; }
+  #vQuiz .vocab { margin: 0 0 12px; padding: 9px 10px; background: #f5f9ff; border-color: #bfdbfe; }
+  #vQuiz .vocab span { margin: 2px 4px 2px 0; padding: 3px 8px; background: #fff; border-radius: 8px; font-size: 13px; }
+  .rule { margin: 0 0 12px; border: 1px solid #bfdbfe; border-radius: 9px; background: #f8fbff; padding: 2px 10px; }
+  .rule summary { font-weight: 700; padding: 8px 0; display: flex; align-items: center; justify-content: space-between; min-height: 44px; }
+  .rule[open] { padding-bottom: 10px; }
+  .rule-warn { margin-top: 8px; padding: 7px 10px; background: #fffbeb; border-left: 3px solid #d97706; border-radius: 0 6px 6px 0; font-size: 13px; color: #451a03; }
+  .matrix-9 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .m-cell { border: 1px solid #cfd5e2; background: #fff; border-radius: 8px; padding: 6px 4px; text-align: center; font-size: 12.5px; line-height: 1.35; }
+  .m-cell .b-arr { font-size: 13px; }
+  .m-cell .ex-t { display: block; color: var(--muted); font-size: 11.5px; margin-top: 2px; }
+  .pair-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .pair-box { border: 1px solid #cfd5e2; border-radius: 9px; padding: 9px 10px; background: #fcfdff; font-size: 13px; }
+  .pair-head { font-weight: 700; font-size: 14px; margin-bottom: 4px; }
+
+  @media (max-width: 820px) {
+    .box-grid.four { grid-template-columns: repeat(2, 1fr); }
+    .box-grid.three, .pair-grid { grid-template-columns: repeat(2, 1fr); }
+  }
   @media (max-width: 700px) {
-    .k-grid { grid-template-columns: 1fr; }
+    .k-grid, .box-grid, .box-grid.three, .ex-grid, .pair-grid { grid-template-columns: 1fr; }
   }
   @media (max-width: 600px) {
-    header { flex-direction: column; align-items: stretch; gap: 8px; }
-    header b { text-align: center; }
-    nav { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
-    nav .link-btn { text-align: center; padding: 7px 4px; font-size: 12px; }
-    .opts { grid-template-columns: 1fr; }
+    .wrap { padding: 8px 8px calc(28px + env(safe-area-inset-bottom, 0px)); }
+    header { padding: calc(8px + env(safe-area-inset-top, 0px)) 10px 8px; margin: -8px -8px 10px; flex-direction: column; align-items: stretch; gap: 6px; }
+    header b { text-align: center; font-size: 15px; }
+    nav { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+    nav .link-btn { text-align: center; padding: 7px 3px; font-size: 11.5px; line-height: 1.2; min-height: 42px; display: flex; align-items: center; justify-content: center; }
+    body.quizzing header { flex-direction: row; align-items: center; justify-content: space-between; }
+    body.quizzing header b { text-align: left; }
+    body.quizzing nav { display: flex; }
+    body.quizzing nav .link-btn { padding: 7px 12px; font-size: 12.5px; min-height: 38px; }
+    .chip-bar { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding-bottom: 3px; margin: 8px -2px 10px; }
+    .chip-bar::-webkit-scrollbar { display: none; }
+    .chip { flex: 0 0 auto; min-height: 40px; padding: 7px 13px; white-space: nowrap; }
+    .box-grid.four { grid-template-columns: 1fr; }
+    .opts { grid-template-columns: 1fr; gap: 9px; }
     .type-row { flex-direction: column; }
+    .type-row .btn { width: 100%; min-height: 50px; }
     .list-item { flex-direction: column; align-items: stretch; }
     .list-item .btn { width: 100%; }
-    .sentence { font-size: 22px; padding: 18px 10px; }
-    .flip-box { grid-template-columns: 1fr; }
+    .sentence { font-size: 21px; padding: 16px 10px; }
+    .flip-box { grid-template-columns: 1fr; gap: 6px; }
+    .flip-arrow { transform: rotate(90deg); }
     #startBtn { width: 100%; }
-    .card { padding: 14px 12px; border-radius: 9px; }
+    .card { padding: 13px 11px; border-radius: 10px; margin-bottom: 12px; }
+    h1 { font-size: 16px; }
+    .b-step { font-size: 14px; padding: 4px 8px; }
+    .ex-main { font-size: 14.5px; }
+    .topic summary { min-height: 44px; font-weight: 600; }
+    .topic button { min-height: 48px; }
+    th, td { padding: 7px 6px; font-size: 12.5px; }
+    .table-scroll { margin: 0 -2px; }
   }
 
   ruby rt { font-size: .55em; font-weight: 400; }
@@ -331,31 +431,386 @@
     #vQuiz .card { padding: 12px; }
     #mcqWrap .opt { min-height: 52px; font-size: 19px; }
     #tileClear, #tileOk { min-height: 48px; width: 100%; margin: 0; }
-    #qSentence { font-size: 22px; }
-    .fb.show { position: fixed; left: 8px; right: 8px; bottom: calc(8px + env(safe-area-inset-bottom, 0px)); max-height: 45vh; overflow-y: auto; z-index: 20; box-shadow: 0 -4px 20px rgba(0,0,0,.25); }
+    #qSentence { font-size: 21px; }
+    .fb.show { position: fixed; left: 8px; right: 8px; bottom: calc(8px + env(safe-area-inset-bottom, 0px)); max-height: 38vh; overflow-y: auto; z-index: 20; border-radius: 12px; box-shadow: 0 -4px 20px rgba(0,0,0,.22); }
     .fb.show #nextBtn { width: 100%; min-height: 48px; position: sticky; bottom: 0; }
-    body.quizzing #vQuiz { padding-bottom: 46vh; }
-    body.quizzing header h1 { display: none; }
+    body.quizzing #vQuiz { padding-bottom: 42vh; }
     #vHistory, #vResult, #vRules { overflow-x: auto; }
     table { font-size: 13px; }
   }
   .tileBtns { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 2fr; gap: 8px; }
+
+  /* ===== Distinct Color-Coded Sections & Mini Games ===== */
+  :root {
+    --g1: #1d4ed8; --g1-bg: #eff6ff; --g1-bd: #bfdbfe;
+    --g2: #047857; --g2-bg: #ecfdf5; --g2-bd: #a7f3d0;
+    --g3: #b45309; --g3-bg: #fffbeb; --g3-bd: #fde68a;
+    --g4: #6d28d9; --g4-bg: #f5f3ff; --g4-bd: #ddd6fe;
+  }
+  .hdr-top { display: flex; align-items: center; gap: 16px; }
+  .hdr-tools { display: flex; gap: 6px; margin-left: auto; }
+  .hdr-tools .link-btn { padding: 5px 11px; font-size: 12.5px; min-height: 32px; white-space: nowrap; border-radius: 99px; border: 1px solid #d1d5db; background: #fff; color: #374151; }
+  .hdr-tools .link-btn.active { background: #111827; border-color: #111827; color: #fff; }
+  header nav { display: flex; align-items: center; gap: 4px; }
+  header nav .link-btn {
+    border: none; background: transparent; color: #64748b; font-size: 14px; font-weight: 600;
+    padding: 15px 12px; min-height: 52px; border-radius: 0; border-bottom: 2.5px solid transparent;
+    display: inline-flex; align-items: center; justify-content: center; white-space: nowrap;
+  }
+  header nav .link-btn:hover { color: #111827; }
+  header nav .link-btn.active { color: #1d4ed8; border-bottom-color: #1d4ed8; background: transparent; font-weight: 700; }
+  body.quizzing header nav { display: none; }
+  @media (min-width: 641px) {
+    header { display: grid; grid-template-columns: auto 1fr auto; }
+    header b { order: 1; }
+    header nav { order: 2; justify-content: center; }
+    .hdr-tools { order: 3; margin-left: 0; }
+    .hdr-top { display: contents; }
+  }
+
+  .mg-hero {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .mg-hero h1 { border: none; padding: 0; margin: 0 0 2px; font-size: 18px; }
+  .mg-stat-pill { background: #f1f5f9; border: 1px solid var(--line); border-radius: 99px; padding: 5px 12px; font-size: 13px; font-weight: 700; white-space: nowrap; }
+
+  .mg-hub { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 14px; }
+  .mg-card {
+    background: #fff;
+    border: 1.5px solid var(--mc-bd, var(--line));
+    border-top: 5px solid var(--mc, var(--ink));
+    border-radius: 12px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    box-shadow: 0 2px 6px rgba(17,17,17,0.04);
+    min-width: 0;
+  }
+  .mg-card.g1 { --mc: var(--g1); --mc-bg: var(--g1-bg); --mc-bd: var(--g1-bd); }
+  .mg-card.g2 { --mc: var(--g2); --mc-bg: var(--g2-bg); --mc-bd: var(--g2-bd); }
+  .mg-card.g3 { --mc: var(--g3); --mc-bg: var(--g3-bg); --mc-bd: var(--g3-bd); }
+  .mg-card.g4 { --mc: var(--g4); --mc-bg: var(--g4-bg); --mc-bd: var(--g4-bd); }
+  .mg-card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+  .mg-badge {
+    display: inline-flex; align-items: center; gap: 4px;
+    background: var(--mc-bg); color: var(--mc); border: 1px solid var(--mc-bd);
+    border-radius: 99px; padding: 2px 9px; font-size: 11.5px; font-weight: 800; white-space: nowrap;
+  }
+  .mg-title { font-size: 16.5px; font-weight: 800; margin: 2px 0 0; color: var(--ink); }
+  .mg-desc { font-size: 13px; color: var(--muted); line-height: 1.4; }
+  .mg-mode-row { display: flex; gap: 5px; flex-wrap: wrap; }
+  .mg-mode-btn {
+    border: 1.5px solid var(--mc-bd); background: #fff; color: var(--ink);
+    border-radius: 8px; padding: 5px 10px; font-size: 12.5px; font-weight: 700; cursor: pointer; min-height: 34px; font-family: inherit;
+  }
+  .mg-mode-btn.active { background: var(--mc); border-color: var(--mc); color: #fff; }
+  .mg-levels { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+  .mg-lvl {
+    border: 1px solid var(--mc-bd); background: var(--mc-bg); color: var(--ink);
+    border-radius: 9px; padding: 8px 9px; text-align: left; cursor: pointer; font-family: inherit;
+    display: flex; flex-direction: column; gap: 2px; min-height: 50px; transition: transform .08s;
+  }
+  .mg-lvl:active { transform: scale(.98); }
+  .mg-lvl b { font-size: 13px; color: var(--mc); }
+  .mg-lvl span { font-size: 11.5px; color: var(--muted); display: flex; justify-content: space-between; gap: 4px; }
+  .mg-lvl.full { grid-column: 1 / -1; background: var(--mc); border-color: var(--mc); color: #fff; text-align: center; align-items: center; justify-content: center; }
+  .mg-lvl.full b, .mg-lvl.full span { color: #fff; }
+  .mg-stars { color: #d97706; font-weight: 700; letter-spacing: -1px; }
+  .mg-lvl.full .mg-stars { color: #fef08a; }
+
+  /* Play Stage */
+  #vPlay { --mc: var(--g1); --mc-bg: var(--g1-bg); --mc-bd: var(--g1-bd); }
+  #vPlay.g1 { --mc: var(--g1); --mc-bg: var(--g1-bg); --mc-bd: var(--g1-bd); }
+  #vPlay.g2 { --mc: var(--g2); --mc-bg: var(--g2-bg); --mc-bd: var(--g2-bd); }
+  #vPlay.g3 { --mc: var(--g3); --mc-bg: var(--g3-bg); --mc-bd: var(--g3-bd); }
+  #vPlay.g4 { --mc: var(--g4); --mc-bg: var(--g4-bg); --mc-bd: var(--g4-bd); }
+
+  .play-card {
+    background: #fff;
+    border: 1.5px solid var(--mc-bd);
+    border-top: 5px solid var(--mc);
+    border-radius: 14px;
+    padding: 14px;
+    box-shadow: 0 2px 10px rgba(17,17,17,0.06);
+  }
+  .play-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+  .play-back { border: 1px solid var(--line); background: #f8fafc; color: var(--ink); border-radius: 8px; padding: 6px 11px; font-size: 13px; font-weight: 600; cursor: pointer; min-height: 36px; font-family: inherit; }
+  .play-info { font-size: 13px; font-weight: 700; color: var(--mc); }
+  .play-meta { display: flex; gap: 6px; align-items: center; font-size: 12.5px; font-weight: 700; }
+  .combo-chip { background: #fff7ed; border: 1px solid #fdba74; color: #c2410c; border-radius: 99px; padding: 3px 9px; }
+  .play-bar { height: 9px; background: #e5e7eb; border-radius: 99px; overflow: hidden; margin-bottom: 12px; }
+  .play-bar i { display: block; height: 100%; background: var(--mc); transition: width .2s ease; }
+
+  .stage-prompt { text-align: center; font-size: 13.5px; color: var(--muted); font-weight: 600; margin-bottom: 8px; }
+  .stage-box {
+    background: var(--mc-bg);
+    border: 1.5px solid var(--mc-bd);
+    border-radius: 12px;
+    padding: 18px 12px;
+    text-align: center;
+    margin-bottom: 14px;
+  }
+  .stage-word { font-size: 32px; font-weight: 800; line-height: 1.5; letter-spacing: 0.02em; }
+  .stage-word ruby rt { font-size: 0.44em; color: var(--muted); }
+  .stage-mean { margin-top: 6px; font-size: 15px; font-weight: 600; color: #334155; }
+  .stage-hint-tag { display: inline-block; margin-top: 7px; font-size: 12px; font-weight: 700; color: var(--mc); background: #fff; border: 1px solid var(--mc-bd); border-radius: 99px; padding: 2px 10px; }
+
+  .seg-row { display: flex; align-items: center; justify-content: center; gap: 5px; flex-wrap: wrap; }
+  .seg { display: inline-flex; align-items: center; justify-content: center; background: #fff; border: 1.5px solid #cbd5e1; border-radius: 10px; padding: 4px 11px; font-size: 28px; font-weight: 800; line-height: 1.45; }
+  .seg.hl { background: #fef3c7; border-color: #f59e0b; color: #92400e; }
+  .seg.gone { background: #f1f5f9; border-style: dashed; color: #94a3b8; text-decoration: line-through; }
+  .seg.ans { background: #ecfdf5; border-color: #10b981; color: #065f46; animation: mgPop .22s ease; }
+  .seg.slot-q { min-width: 68px; border: 2px dashed var(--mc); color: var(--mc); background: #fff; }
+  .seg-arr { font-size: 22px; font-weight: 900; color: var(--mc); }
+  .char-hl { display: inline-block; background: #fef3c7; border: 2px solid #f59e0b; color: #92400e; border-radius: 8px; padding: 0 6px; margin: 0 1px; line-height: 1.25; }
+
+  /* Game Options */
+  .mg-opts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .mg-opts.cols3 { grid-template-columns: repeat(3, 1fr); }
+  .mg-opt {
+    min-height: 62px; padding: 12px 10px; border: 2px solid #cbd5e1; background: #fff; color: var(--ink);
+    border-radius: 12px; font-size: 22px; font-weight: 800; cursor: pointer; font-family: inherit;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+    transition: border-color .1s, background .1s, transform .08s;
+  }
+  .mg-opt small { font-size: 11.5px; font-weight: 600; color: var(--muted); }
+  .mg-opt:hover:not(:disabled) { border-color: var(--mc); background: var(--mc-bg); }
+  .mg-opt:active:not(:disabled) { transform: scale(.98); }
+  .mg-opt.ok { background: #ecfdf5; border-color: #059669; color: #065f46; }
+  .mg-opt.ok small { color: #047857; }
+  .mg-opt.bad { background: #fef2f2; border-color: #dc2626; color: #991b1b; animation: mgShake .28s ease; }
+  .mg-opt.bad small { color: #b91c1c; }
+
+  .mg-opt.b1 { border-color: #93c5fd; background: #eff6ff; color: #1e3a8a; }
+  .mg-opt.b2 { border-color: #6ee7b7; background: #ecfdf5; color: #065f46; }
+  .mg-opt.b3 { border-color: #cbd5e1; background: #f8fafc; color: #1e293b; }
+  .mg-opt.ti { border-color: #93c5fd; background: #eff6ff; color: #1e3a8a; }
+  .mg-opt.tna { border-color: #fcd34d; background: #fffbeb; color: #92400e; }
+
+  /* Game 4 Flip Builder */
+  .np-vi-phrase { font-size: 20px; font-weight: 800; line-height: 1.45; margin-bottom: 10px; }
+  .np-vi-mod { color: #047857; background: #ecfdf5; padding: 1px 6px; border-radius: 6px; }
+  .np-vi-head { color: #6d28d9; background: #f5f3ff; padding: 1px 6px; border-radius: 6px; text-decoration: underline; text-decoration-thickness: 2px; }
+  .np-slots { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; align-items: stretch; margin-top: 8px; }
+  .np-slot {
+    min-width: 92px; min-height: 58px; padding: 6px 12px; border: 2px dashed var(--mc-bd);
+    border-radius: 10px; background: #fff; cursor: pointer; font-family: inherit;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  }
+  .np-slot.head-slot { border-color: #a78bfa; background: #faf5ff; }
+  .np-slot.filled { border-style: solid; border-color: var(--mc); background: #fff; }
+  .np-slot.ok { border-style: solid; border-color: #059669; background: #ecfdf5; color: #065f46; }
+  .np-slot.bad { border-style: solid; border-color: #dc2626; background: #fef2f2; animation: mgShake .28s ease; }
+  .np-slot-lbl { font-size: 10.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .02em; }
+  .np-slot-val { font-size: 20px; font-weight: 800; }
+  .np-pool { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 12px 0; }
+  .np-chip {
+    min-height: 50px; padding: 8px 15px; border: 2px solid #cbd5e1; border-radius: 11px; background: #fff;
+    font-size: 19px; font-weight: 700; cursor: pointer; font-family: inherit; color: var(--ink);
+  }
+  .np-chip:hover:not(:disabled) { border-color: var(--mc); background: var(--mc-bg); }
+  .np-chip:disabled { opacity: .28; cursor: default; }
+  .np-actions { display: grid; grid-template-columns: 1fr 2fr; gap: 8px; }
+  .np-actions .btn { min-height: 48px; }
+  .np-actions .btn.primary-mc { background: var(--mc); border-color: var(--mc); color: #fff; }
+  .np-tip { text-align: center; font-size: 13px; color: #b45309; background: #fffbeb; border: 1px solid #fde68a; border-radius: 8px; padding: 7px 10px; margin-bottom: 10px; font-weight: 600; }
+
+  .mg-fb { margin-top: 12px; padding: 12px 13px; border-radius: 12px; display: none; }
+  .mg-fb.show { display: block; }
+  .mg-fb.ok { background: #ecfdf5; border: 1.5px solid #6ee7b7; color: #065f46; }
+  .mg-fb.bad { background: #fef2f2; border: 1.5px solid #fca5a5; color: #991b1b; }
+  .mg-fb-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 16px; font-weight: 800; }
+  .mg-fb-desc { color: #1e293b; font-size: 13.5px; margin-top: 4px; }
+  .mg-fb-sub { color: #475569; font-size: 12.5px; margin-top: 4px; }
+  .mg-next { width: 100%; min-height: 48px; margin-top: 10px; background: var(--mc); border-color: var(--mc); color: #fff; font-size: 16px; }
+  .mg-next.ok-btn { background: #059669; border-color: #059669; }
+  .mg-done-stars { font-size: 36px; text-align: center; letter-spacing: 6px; margin: 6px 0; }
+  .mg-done-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+  .mg-done-btns .btn.wide { grid-column: 1 / -1; background: var(--mc); border-color: var(--mc); color: #fff; }
+  .mg-wrong-item { padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 13.5px; }
+  .mg-wrong-item:last-child { border-bottom: none; }
+
+  @keyframes mgPop { 0% { transform: scale(.86); } 60% { transform: scale(1.07); } 100% { transform: scale(1); } }
+  @keyframes mgShake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+
+  /* Distinguish Quiz section (vHome) & Rules section (vRules) visually */
+  #vHome > .card, #vHome .topic { border-top: 4px solid #0f172a; }
+  #vRules > .card { border-top: 4px solid #047857; }
+  #vHistory > .card { border-top: 4px solid #b45309; }
+  .sec-banner {
+    border-radius: 11px; padding: 11px 14px; margin-bottom: 12px;
+    border: 1px solid var(--line); background: #fff; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+  }
+  .sec-banner.quiz { border-left: 5px solid #0f172a; }
+  .sec-banner.rules { border-left: 5px solid #047857; }
+  .sec-banner.hist { border-left: 5px solid #b45309; }
+  .sec-banner b { font-size: 15.5px; }
+  .sec-banner span { font-size: 12.5px; color: var(--muted); }
+
+  /* Calm, flat Theory layout (1 card, hairline rows, 1 accent color) */
+  .lr-nav {
+    display: flex; gap: 4px; border-bottom: 1px solid #e5e7eb; margin-bottom: 16px;
+    overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+  }
+  .lr-nav::-webkit-scrollbar { display: none; }
+  .lr-tab {
+    flex: 0 0 auto; border: none; background: transparent; color: #64748b;
+    padding: 10px 14px; font-size: 14px; font-weight: 600; cursor: pointer; font-family: inherit;
+    border-bottom: 2.5px solid transparent; margin-bottom: -1px; white-space: nowrap; min-height: 42px;
+  }
+  .lr-tab:hover { color: #111827; }
+  .lr-tab.active { color: #1d4ed8; border-bottom-color: #1d4ed8; font-weight: 700; }
+
+  .lr-step {
+    background: #fff; border: 1px solid #e5e7eb; border-radius: 14px;
+    padding: 24px 26px; margin-bottom: 16px;
+  }
+  .lr-title { margin: 0 0 4px; font-size: 20px; font-weight: 700; color: #111827; }
+  .lr-sub { margin: 0 0 18px; font-size: 14px; color: #64748b; }
+
+  .lr-rows { display: flex; flex-direction: column; }
+  .lr-row {
+    display: grid; grid-template-columns: 112px 1fr; gap: 16px; align-items: baseline;
+    padding: 16px 0; border-top: 1px solid #f1f5f9;
+  }
+  .lr-key { font-weight: 700; font-size: 14.5px; color: #111827; }
+  .lr-key small { display: block; font-weight: 400; font-size: 12.5px; color: #64748b; margin-top: 2px; }
+  .lr-val { display: flex; flex-direction: column; gap: 8px; font-size: 15px; min-width: 0; }
+  .jp-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 20px; font-size: 20px; font-weight: 600; line-height: 1.7; }
+  .jp-line ruby rt { font-size: 0.5em; color: #64748b; font-weight: 400; }
+  .jp-sub { font-size: 14px; color: #475569; line-height: 1.75; }
+  .hl { background: #fef08a; border-radius: 4px; padding: 0 2px; color: #111827; }
+  .lr-trap {
+    background: #fef2f2; border-radius: 10px; padding: 12px 14px; margin-top: 4px;
+    display: grid; grid-template-columns: 112px 1fr; gap: 16px; align-items: baseline;
+  }
+  .lr-trap .lr-key { color: #b91c1c; }
+  .lr-trap .jp-sub { color: #7f1d1d; }
+  .lr-ex-strip {
+    margin-top: 14px; padding-top: 14px; border-top: 1px solid #f1f5f9;
+    display: flex; flex-wrap: wrap; gap: 10px 28px; font-size: 14.5px; color: #334155;
+  }
+
+  .lr-switch {
+    display: inline-flex; background: #f1f5f9; border-radius: 10px; padding: 3px; gap: 2px; margin-bottom: 14px;
+  }
+  .lr-sw-btn {
+    border: none; background: transparent; color: #475569; font-size: 14px; font-weight: 600;
+    padding: 8px 18px; border-radius: 8px; cursor: pointer; font-family: inherit; min-height: 38px;
+  }
+  .lr-sw-btn.active { background: #fff; color: #1d4ed8; font-weight: 700; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+
+  .lr-ta-list { display: flex; flex-direction: column; gap: 10px; }
+  .lr-ta-row { display: grid; grid-template-columns: 108px 56px 1fr; gap: 8px; align-items: baseline; font-size: 15.5px; }
+  .lr-ta-row b.out { color: #1d4ed8; }
+  .lr-ta-row .muted { font-size: 14px; }
+  .lr-9 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px 18px; }
+  .lr-9 div { font-size: 16px; display: flex; align-items: baseline; gap: 8px; padding: 3px 0; }
+  .lr-9 b { color: #1d4ed8; }
+  .lr-9 span { color: #64748b; font-size: 13.5px; }
+
+  .lr-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; padding-top: 14px; border-top: 1px solid #f1f5f9; }
+  .lr-col h3 { margin: 0 0 10px; font-size: 15px; font-weight: 700; }
+  .lr-col p { margin: 6px 0; font-size: 15.5px; line-height: 1.7; }
+  .lr-flip {
+    display: flex; align-items: center; gap: 14px; flex-wrap: wrap; padding: 14px 16px;
+    background: #f8fafc; border-radius: 10px; margin-bottom: 12px; font-size: 17px;
+  }
+  .lr-more { margin-top: 14px; border-top: 1px solid #f1f5f9; padding-top: 6px; }
+  .lr-more summary { cursor: pointer; font-weight: 600; font-size: 13.5px; color: #475569; min-height: 40px; display: flex; align-items: center; justify-content: space-between; list-style: none; }
+  .lr-more summary::-webkit-details-marker { display: none; }
+  .lr-more summary::after { content: "▸"; font-size: 12px; color: #94a3b8; transition: transform .15s; }
+  .lr-more[open] summary::after { transform: rotate(90deg); }
+  .lr-more summary:hover { color: #111827; }
+  .nw { white-space: nowrap; }
+  .lr-more[open] { padding-bottom: 8px; }
+  .lr-cta { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 20px; padding-top: 16px; border-top: 1px solid #f1f5f9; }
+  .lr-cta .btn.play-now { background: #1d4ed8; border-color: #1d4ed8; color: #fff; min-height: 44px; padding: 10px 18px; }
+  .lr-cta .btn.sec { border-color: transparent; background: transparent; color: #475569; min-height: 44px; padding: 10px 12px; margin-left: auto; }
+  .lr-cta .btn.sec:hover { color: #111827; background: #f1f5f9; }
+
+  @media (max-width: 760px) {
+    .mg-hub { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    .wrap { padding: 0 10px calc(28px + env(safe-area-inset-bottom, 0px)); }
+    header { padding: calc(8px + env(safe-area-inset-top, 0px)) 10px 0; margin: 0 -10px 14px; flex-direction: column; align-items: stretch; gap: 4px; min-height: 0; }
+    .hdr-top { width: 100%; justify-content: space-between; }
+    header nav { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; width: 100%; }
+    header nav .link-btn { padding: 10px 2px; font-size: 13px; min-height: 42px; }
+    .lr-step { padding: 16px 14px; }
+    .lr-row, .lr-trap { grid-template-columns: 1fr; gap: 6px; padding: 13px 0; }
+    .lr-trap { padding: 11px 12px; }
+    .lr-cols { grid-template-columns: 1fr; gap: 16px; }
+    .lr-9 { grid-template-columns: repeat(3, 1fr); gap: 6px 10px; }
+    .lr-9 div { flex-direction: column; gap: 0; font-size: 15px; }
+    .lr-9 span { margin-left: 0; font-size: 12px; }
+    .lr-ta-row { grid-template-columns: 92px 48px 1fr; font-size: 14.5px; }
+    .lr-cta .btn { width: 100%; margin-left: 0; text-align: center; }
+    body.quizzing header { padding-bottom: 8px; flex-direction: row; align-items: center; }
+    .stage-word { font-size: 28px; }
+    .seg { font-size: 24px; padding: 3px 9px; }
+    .mg-opts.cols3 .mg-opt { min-height: 68px; font-size: 20px; padding: 10px 4px; }
+    .mg-opts .mg-opt { min-height: 60px; font-size: 20px; }
+    .mg-fb.show { position: fixed; left: 8px; right: 8px; bottom: calc(8px + env(safe-area-inset-bottom, 0px)); z-index: 25; max-height: 44vh; overflow-y: auto; box-shadow: 0 -6px 24px rgba(0,0,0,.24); }
+    body.quizzing #vPlay { padding-bottom: 44vh; }
+    .mg-done-btns { grid-template-columns: 1fr; }
+    .play-card { padding: 12px 10px; }
+    .mg-card { padding: 12px; }
+    .np-slot { min-width: 82px; padding: 5px 8px; }
+    .np-slot-val { font-size: 18px; }
+    .np-chip { font-size: 17px; padding: 7px 12px; min-height: 46px; }
+  }
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
-    <b id="homeLogo">Luyện tập N5</b>
+    <div class="hdr-top">
+      <b id="homeLogo">Luyện tập N5</b>
+      <div class="hdr-tools">
+        <button class="link-btn active" id="furiToggle" title="Bật/tắt Furigana">Furigana</button>
+      </div>
+    </div>
     <nav>
-      <button class="link-btn active" data-tab="home">Bài tập</button>
-      <button class="link-btn" data-tab="rules">Bảng kiến thức</button>
-      <button class="link-btn" data-tab="history">Lịch sử điểm</button>
-      <button class="link-btn active" id="furiToggle">Furigana</button>
+      <button class="link-btn active" data-tab="rules">Lý thuyết</button>
+      <button class="link-btn" data-tab="games">Mini Game</button>
+      <button class="link-btn" data-tab="home">Kiểm tra</button>
+      <button class="link-btn" data-tab="history">Điểm số</button>
     </nav>
   </header>
 
-  <!-- HOME -->
-  <section id="vHome">
+  <!-- MINI GAMES HUB -->
+  <section id="vGames" class="hidden">
+    <div class="mg-hero">
+      <div>
+        <h1>4 Mini Game làm quen N5</h1>
+        <div class="muted">Mỗi màn ngắn, nhiều câu lặp tự nhiên — bấm chơi để quen tay trước khi làm kiểm tra.</div>
+      </div>
+      <div class="mg-stat-pill" id="mgTotalStars">⭐ 0 sao</div>
+    </div>
+    <div class="mg-hub" id="mgHub"></div>
+  </section>
+
+  <!-- MINI GAME PLAY STAGE -->
+  <section id="vPlay" class="hidden"></section>
+
+  <!-- QUIZ HOME (KIỂM TRA) -->
+  <section id="vHome" class="hidden">
+    <div class="sec-banner quiz">
+      <b>📝 Kiểm tra tổng hợp (450 câu)</b>
+      <span>8 phần chuyên sâu · chấm thang 10</span>
+    </div>
     <div class="card">
       <h1>N5: Cụm danh từ &amp; chia động từ</h1>
       <div class="muted">Mỗi câu luôn có từ vựng ví dụ. Hỗ trợ cả chọn đáp án (1–4) và nhập bàn phím (Kanji hoặc Hiragana). Chấm điểm thang 10 sau khi hoàn thành.</div>
@@ -378,7 +833,7 @@
           <select id="selMode">
             <option value="both">Cả lựa chọn và nhập phím</option>
             <option value="mcq">Chỉ trắc nghiệm (1–4)</option>
-            <option value="type">Chỉ nhập bàn phím</option>
+            <option value="type">Chỉ nhập bàn phím (trừ phần 6)</option>
           </select>
         </label>
         <label>Số câu
@@ -406,10 +861,11 @@
       </div>
 
       <div class="bar"><i id="qBar"></i></div>
-      <details class="rule" id="qRule"><summary>Xem quy tắc</summary><div id="qRuleText"></div></details>
+      <details class="rule" id="qRule"><summary>📦 Xem ô quy tắc &amp; 8 ví dụ dễ</summary><div id="qRuleText"></div></details>
       <div class="muted" id="qPrompt"></div>
       <div class="sentence" id="qSentence"></div>
       <div class="meaning" id="qMeaning"></div>
+      <div class="vocab" id="vocabBox"></div>
 
       <div id="mcqWrap" class="opts"></div>
       <div id="typeWrap" class="hidden">
@@ -427,8 +883,6 @@
           <button class="btn sec" id="nextBtn">Câu tiếp theo (Enter)</button>
         </div>
       </div>
-
-      <div class="vocab" id="vocabBox"></div>
     </div>
   </section>
 
@@ -457,225 +911,285 @@
     </div>
   </section>
 
-  <!-- RULES (BEGINNER-FRIENDLY, VISUAL, EXAMPLE-RICH) -->
-  <section id="vRules" class="hidden">
-    <!-- 0. Roadmap -->
-    <div class="card">
-      <h1>Lộ trình nắm chắc N5 cho người mới (4 bước)</h1>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;">
-        <div class="k-tile"><div class="pill n">Bước 1</div><div style="font-weight:700;margin-top:5px;">Nhận biết từ loại</div><div class="muted">Danh từ · Tính từ い/な · Động từ</div></div>
-        <div class="k-tile"><div class="pill">Bước 2</div><div style="font-weight:700;margin-top:5px;">Nối tạo cụm từ</div><div class="muted">Đặt phần mô tả <b>TRƯỚC</b> danh từ chính</div></div>
-        <div class="k-tile"><div class="pill g">Bước 3</div><div style="font-weight:700;margin-top:5px;">Chia động từ</div><div class="muted">ます → る · ています → ている · ます → た</div></div>
-        <div class="k-tile"><div class="pill r">Bước 4</div><div style="font-weight:700;margin-top:5px;">Tránh bẫy hay sai</div><div class="muted">きれい · いい · 帰る · 行った</div></div>
-      </div>
+  <!-- RULES (CALM, FLAT, SINGLE-CARD PER TOPIC) -->
+  <section id="vRules">
+    <div class="lr-nav" id="lrNav">
+      <button type="button" class="lr-tab active" data-step="1">1. Nhóm động từ</button>
+      <button type="button" class="lr-tab" data-step="2">2. Đổi る / た</button>
+      <button type="button" class="lr-tab" data-step="3">3. Tính từ い / な</button>
+      <button type="button" class="lr-tab" data-step="4">4. Cụm danh từ</button>
     </div>
 
-    <!-- 1. Word types for beginners -->
-    <div class="card">
-      <h1>1. Phân biệt 3 từ loại cơ bản (nhìn là nhận ra)</h1>
-      <div class="table-scroll"><table>
-        <thead><tr><th>Từ loại</th><th>Dấu hiệu nhận biết</th><th>Ví dụ kèm nghĩa</th></tr></thead>
-        <tbody>
-          <tr>
-            <td><b>Danh từ (N)</b></td>
-            <td>Chỉ người, vật, nơi, thời gian</td>
-            <td>本 (sách) · 先生 (giáo viên) · 駅 (nhà ga) · 日本語 (tiếng Nhật) · きのう (hôm qua)</td>
-          </tr>
-          <tr>
-            <td><b>Tính từ đuôi い</b></td>
-            <td>Kết thúc bằng <b>い</b> (trừ từ bẫy)</td>
-            <td>寒い (lạnh) · 美味しい (ngon) · 楽しい (vui) · 新しい (mới) · 高い (cao/đắt)</td>
-          </tr>
-          <tr>
-            <td><b>Tính từ đuôi な</b></td>
-            <td>Không kết thúc bằng い + vài từ bẫy</td>
-            <td>静か (yên tĩnh) · 親切 (tốt bụng) · 便利 (tiện lợi) · <b class="k-old">きれい</b> (đẹp) · <b class="k-old">有名</b> (nổi tiếng) · <b class="k-old">嫌い</b> · 好き (thích)</td>
-          </tr>
-          <tr>
-            <td><b>Động từ (V)</b></td>
-            <td>Ở thể lịch sự kết thúc bằng <b>ます</b></td>
-            <td>買います (mua) · 食べます (ăn) · 行きます (đi) · 勉強します (học) · 寝ています (đang ngủ)</td>
-          </tr>
-        </tbody>
-      </table></div>
-    </div>
+    <!-- STEP 1: Verb Groups -->
+    <div class="lr-step" data-lr-panel="1">
+      <h2 class="lr-title">Nhận nhóm động từ</h2>
+      <p class="lr-sub">Chỉ nhìn <b>chữ ngay trước ます</b>, xét từ trên xuống.</p>
 
-    <!-- 2. Building Noun Phrases -->
-    <div class="card">
-      <h1>2. Cách nối tạo Cụm danh từ &amp; nối với Động từ</h1>
-      <div class="k-grid">
-        <div class="k-tile">
-          <div class="k-tile-head"><span class="k-tile-label">A. Tính từ い ＋ Danh từ</span><span class="pill">い ＋ N</span></div>
-          <table class="k-mini">
-            <tr><td class="k-tag">＋ HT</td><td>A-<b>い</b> ＋ N</td><td><b>寒い国</b> <span class="muted">(nước lạnh)</span> · <b>高い車</b></td></tr>
-            <tr><td class="k-tag">− HT</td><td>A-<span class="k-new">くない</span> ＋ N</td><td><b>寒くない国</b> · <b>美味しくない料理</b></td></tr>
-            <tr><td class="k-tag">＋ QK</td><td>A-<span class="k-new">かった</span> ＋ N</td><td><b>寒かった日</b> <span class="muted">(ngày đã lạnh)</span></td></tr>
-            <tr><td class="k-tag">− QK</td><td>A-<span class="k-new">くなかった</span> ＋ N</td><td><b>楽しくなかった話</b></td></tr>
-          </table>
-          <div class="k-note">Nhớ: <b>bỏ い</b> rồi mới thêm <b>くない / かった / くなかった</b>.</div>
-        </div>
-
-        <div class="k-tile">
-          <div class="k-tile-head"><span class="k-tile-label">B. Tính từ な ＋ Danh từ</span><span class="pill g">な-Adj ＋ な ＋ N</span></div>
-          <table class="k-mini">
-            <tr><td class="k-tag">＋ HT</td><td>A ＋ <span class="k-new">な</span> ＋ N</td><td><b>静かな町</b> · <b>有名な本</b> · <b>綺麗な人</b></td></tr>
-            <tr><td class="k-tag">− HT</td><td>A ＋ <span class="k-new">じゃない / ではない</span> ＋ N</td><td><b>静かじゃない町</b> · <b>有名じゃない本</b></td></tr>
-            <tr><td class="k-tag">＋ QK</td><td>A ＋ <span class="k-new">だった</span> ＋ N</td><td><b>親切だった友達</b></td></tr>
-            <tr><td class="k-tag">− QK</td><td>A ＋ <span class="k-new">じゃなかった</span> ＋ N</td><td><b>賑やかじゃなかった所</b></td></tr>
-          </table>
-          <div class="k-note">Từ bẫy kết thúc bằng い nhưng là <b>な</b>: <b>きれい · 有名 · 嫌い · 得意</b>. (好き không kết thúc bằng い, cũng là な.)</div>
-        </div>
-
-        <div class="k-tile">
-          <div class="k-tile-head"><span class="k-tile-label">C. Danh từ ＋ Danh từ</span><span class="pill n">N1 の N2</span></div>
-          <table class="k-mini">
-            <tr><td class="k-tag">Sở hữu</td><td>N1 <span class="k-new">の</span> N2</td><td><b>私の本</b> <span class="muted">(sách của tôi)</span> · <b>車のかぎ</b></td></tr>
-            <tr><td class="k-tag">Thuộc về</td><td>N1 <span class="k-new">の</span> N2</td><td><b>日本語の先生</b> · <b>トヨタの車</b></td></tr>
-            <tr><td class="k-tag">Giờ / Chỗ</td><td>N1 <span class="k-new">の</span> N2</td><td><b>きのうの新聞</b> · <b>駅の前</b> · <b>机の上</b></td></tr>
-            <tr><td class="k-tag">Phủ định</td><td>N1 <span class="k-new">じゃない</span> ＋ N2</td><td><b>学生じゃない人</b> <span class="muted">(người không phải HS)</span></td></tr>
-          </table>
-          <div class="k-note"><b>N2 (chính) luôn đứng SAU</b>: "giáo viên tiếng Nhật" → <b>日本語の先生</b>.</div>
-        </div>
-
-        <div class="k-tile">
-          <div class="k-tile-head"><span class="k-tile-label">D. Động từ ＋ Danh từ</span><span class="pill r">V ngắn ＋ N</span></div>
-          <table class="k-mini">
-            <tr><td class="k-tag">V-る</td><td><span class="k-new">V-る</span> ＋ N <span class="muted">(thường/sẽ)</span></td><td><b>寝る時間</b> · <b>食べるケーキ</b> · <b>行くバス</b></td></tr>
-            <tr><td class="k-tag">V-ている</td><td><span class="k-new">V-ている</span> ＋ N <span class="muted">(đang)</span></td><td><b>立っている人</b> · <b>住んでいる所</b></td></tr>
-            <tr><td class="k-tag">V-ない</td><td><span class="k-new">V-ない</span> ＋ N <span class="muted">(không)</span></td><td><b>知らない人</b> · <b>食べない料理</b></td></tr>
-            <tr><td class="k-tag">V-た</td><td><span class="k-new">V-た</span> ＋ N <span class="muted">(đã — học sau)</span></td><td><b>買った本</b> · <b>作ったケーキ</b></td></tr>
-          </table>
-          <div class="k-note">Cấm <b>ます / の / な</b> trước N. Chủ ngữ phụ dùng <b>が / の</b> (vd: <b>母が作る料理</b>).</div>
-        </div>
-      </div>
-
-      <h2 style="margin-top:16px;">E. Tính từ bổ nghĩa cho Động từ (Đúng ✓ vs Sai ✗)</h2>
-      <div class="table-scroll"><table>
-        <thead><tr><th>Loại</th><th>Công thức</th><th>Ví dụ đúng (✓)</th><th>Hay viết sai (✗)</th></tr></thead>
-        <tbody>
-          <tr><td><b>Tính từ い</b></td><td>bỏ い → <span class="k-new">く</span> ＋ V</td><td>早<b>く</b>起きます (dậy sớm) · 大き<b>く</b>書きます (viết to) · 安<b>く</b>買います (mua rẻ)</td><td class="k-old">早い起きます</td></tr>
-          <tr><td><b>Tính từ な</b></td><td>A ＋ <span class="k-new">に</span> ＋ V</td><td>静か<b>に</b>歩きます (đi khẽ) · 綺麗<b>に</b>掃除します (dọn sạch) · 丁寧<b>に</b>話します</td><td class="k-old">静かな歩きます</td></tr>
-          <tr><td><b>〜なります</b></td><td>い→<span class="k-new">く</span> / な→<span class="k-new">に</span> ＋ なります</td><td>寒<b>く</b>なりました (trở lạnh) · 元気<b>に</b>なりました (khỏe lại)</td><td class="k-old">寒いなります</td></tr>
-          <tr><td><b>Ngoại lệ いい</b></td><td>いい → <span class="k-new">よく</span> ＋ V</td><td><b>よく</b>わかります (hiểu rõ) · <b>よく</b>寝ます (ngủ ngon)</td><td class="k-old">いくわかります</td></tr>
-        </tbody>
-      </table></div>
-    </div>
-
-    <!-- 3. Interactive Adjective Table -->
-    <div class="card">
-      <h1>3. Bảng thực hành nhanh: Tính từ ghép Danh từ（＋ / −）</h1>
-      <div class="chip-bar" id="adjFilterBar">
-        <button class="chip active" data-af="all">Tất cả (20)</button>
-        <button class="chip" data-af="na">Đuôi な (10)</button>
-        <button class="chip" data-af="i">Đuôi い (10)</button>
-      </div>
-      <div class="table-scroll"><table>
-        <thead><tr><th>Từ gốc</th><th>Khẳng định（＋）</th><th>Phủ định（−）</th><th>Nghĩa</th></tr></thead>
-        <tbody id="adjRuleBody"></tbody>
-      </table></div>
-    </div>
-
-    <!-- 4. Complete Visual Verb Conjugation -->
-    <div class="card">
-      <h1>4. Toàn bộ cách chia Động từ (Nhận nhóm → る / ている / た)</h1>
-      <div class="table-scroll" style="margin-bottom:12px;"><table>
-        <thead><tr><th>Nhóm</th><th>Cách nhận biết trong 3 giây</th><th>→ V-る</th><th>→ V-た (giống て đổi た)</th></tr></thead>
-        <tbody>
-          <tr>
-            <td><span class="pill">Nhóm 1</span></td>
-            <td>Chữ trước <b>ます</b> thuộc <b>cột い</b> (và không phải N2/N3)</td>
-            <td>Đổi <b>cột い → cột う</b></td>
-            <td>い・ち・り→<b>った</b> · み・び・に→<b>んだ</b> · き→<b>いた</b> · ぎ→<b>いだ</b> · し→<b>した</b></td>
-          </tr>
-          <tr>
-            <td><span class="pill g">Nhóm 2</span></td>
-            <td>Chữ trước <b>ます</b> thuộc <b>cột え</b> + vài từ đặc biệt (見, 起, 借, 浴, 降, 着)</td>
-            <td>Bỏ <b>ます</b> ＋ <b>る</b></td>
-            <td>Bỏ <b>ます</b> ＋ <b>た</b></td>
-          </tr>
-          <tr>
-            <td><span class="pill n">Nhóm 3</span></td>
-            <td>Chỉ có 2 động từ gốc: <b>します</b> và <b>来ます (きます)</b></td>
-            <td><b>する</b> · <b>くる (来る)</b></td>
-            <td><b>した</b> · <b>きた (来た)</b></td>
-          </tr>
-          <tr>
-            <td><span class="pill g">ている</span></td>
-            <td>Đuôi <b>〜ています</b> (đang diễn ra)</td>
-            <td>〜てい<b>ます</b> → 〜てい<b>る</b></td>
-            <td>(dùng y như Nhóm 2)</td>
-          </tr>
-        </tbody>
-      </table></div>
-
-      <div class="k-grid" style="margin-bottom:12px;">
-        <div class="k-tile">
-          <div class="k-tile-head"><span class="k-tile-label">Ma trận Nhóm 1 (đủ 9 trường hợp)</span><span class="pill">い → う</span></div>
-          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:5px;font-size:12.5px;text-align:center;">
-            <div class="pill n">い → <b class="k-new">う</b><br><span class="muted" style="font-weight:400;">買う · 買った</span></div>
-            <div class="pill n">ち → <b class="k-new">つ</b><br><span class="muted" style="font-weight:400;">待つ · 待った</span></div>
-            <div class="pill n">り → <b class="k-new">る</b><br><span class="muted" style="font-weight:400;">作る · 作った</span></div>
-            <div class="pill n">み → <b class="k-new">む</b><br><span class="muted" style="font-weight:400;">飲む · 飲んだ</span></div>
-            <div class="pill n">び → <b class="k-new">ぶ</b><br><span class="muted" style="font-weight:400;">遊ぶ · 遊んだ</span></div>
-            <div class="pill n">に → <b class="k-new">ぬ</b><br><span class="muted" style="font-weight:400;">死ぬ · 死んだ</span></div>
-            <div class="pill n">き → <b class="k-new">く</b><br><span class="muted" style="font-weight:400;">書く · 書いた</span></div>
-            <div class="pill n">ぎ → <b class="k-new">ぐ</b><br><span class="muted" style="font-weight:400;">泳ぐ · 泳いだ</span></div>
-            <div class="pill n">し → <b class="k-new">す</b><br><span class="muted" style="font-weight:400;">話す · 話した</span></div>
+      <div class="lr-rows">
+        <div class="lr-row">
+          <div class="lr-key">Nhóm 3<small>2 từ gốc</small></div>
+          <div class="lr-val">
+            <div class="jp-line">
+              <span>します</span>
+              <span><ruby>来<rt>き</rt></ruby>ます</span>
+              <span><ruby>勉強<rt>べんきょう</rt></ruby>します</span>
+            </div>
           </div>
-          <div class="k-note">4 âm hiếm còn lại của cột い (<b>じ · ぢ · ひ · ぴ</b>) không dùng ở động từ thường.</div>
         </div>
 
-        <div class="k-tile">
-          <div class="k-tile-head"><span class="k-tile-label">Bẫy ngoại lệ bắt buộc thuộc</span><span class="pill r">Hay sai nhất</span></div>
-          <table class="k-mini">
-            <tr><td class="k-tag">いい</td><td><b>いい天気</b> · <span class="k-new">よくない</span> · <span class="k-new">よくわかる</span></td></tr>
-            <tr><td class="k-tag">行きます</td><td>Nhóm 1 → <b>行く</b> · thể た: <span class="k-new">行った</span> (không 行いた!)</td></tr>
-            <tr><td class="k-tag">N1 giả N2</td><td><b>帰る · 入る · 切る · 知る · 走る · 要る</b> → chia <b>った</b></td></tr>
-            <tr><td class="k-tag">Phân biệt</td><td><b>切る</b> (cắt, N1) ≠ <b>着る</b> (mặc, N2) ≠ <b>来る</b> (đến, N3)</td></tr>
-          </table>
-          <div class="k-note">Mẹo nhớ: "<b>kê</b> (帰る) <b>hái</b> (入る) <b>kỳ</b> (切る) <b>chỉ</b> (知る) <b>hát</b> (走る) <b>yêu</b> (要る)" đều là Nhóm 1.</div>
+        <div class="lr-row">
+          <div class="lr-key">Nhóm 2<small>cột え + 6 từ</small></div>
+          <div class="lr-val">
+            <div class="jp-line">
+              <span><ruby>食<rt>た</rt></ruby><span class="hl">べ</span>ます</span>
+              <span><span class="hl"><ruby>寝<rt>ね</rt></ruby></span>ます</span>
+              <span><ruby>開<rt>あ</rt></ruby><span class="hl">け</span>ます</span>
+            </div>
+            <div class="jp-sub"><b>6 từ đặc biệt:</b> <ruby>見<rt>み</rt></ruby>ます · <ruby>起<rt>お</rt></ruby>きます · <ruby>借<rt>か</rt></ruby>ります · <ruby>浴<rt>あ</rt></ruby>びます · <ruby>降<rt>お</rt></ruby>ります (xuống xe) · <ruby>着<rt>き</rt></ruby>ます (mặc)</div>
+          </div>
+        </div>
+
+        <div class="lr-row">
+          <div class="lr-key">Nhóm 1<small>cột い còn lại</small></div>
+          <div class="lr-val">
+            <div class="jp-line">
+              <span><ruby>買<rt>か</rt></ruby><span class="hl">い</span>ます</span>
+              <span><ruby>飲<rt>の</rt></ruby><span class="hl">み</span>ます</span>
+              <span><ruby>書<rt>か</rt></ruby><span class="hl">き</span>ます</span>
+              <span><ruby>話<rt>はな</rt></ruby><span class="hl">し</span>ます</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="lr-trap">
+          <div class="lr-key">Bẫy (N1)</div>
+          <div class="jp-sub"><span class="nw"><ruby>帰<rt>かえ</rt></ruby>ります</span> · <span class="nw"><ruby>入<rt>はい</rt></ruby>ります</span> · <span class="nw"><ruby>切<rt>き</rt></ruby>ります</span> · <span class="nw"><ruby>知<rt>し</rt></ruby>ります</span> · <span class="nw"><ruby>走<rt>はし</rt></ruby>ります</span> · <span class="nw"><ruby>要<rt>い</rt></ruby>ります</span> · <span class="nw">しゃべります</span></div>
         </div>
       </div>
 
-      <div class="chip-bar" id="verbRuleFilter">
-        <button class="chip active" data-vg="all">Tất cả tiêu biểu</button>
-        <button class="chip" data-vg="1">Nhóm 1</button>
-        <button class="chip" data-vg="2">Nhóm 2</button>
-        <button class="chip" data-vg="3">Nhóm 3</button>
-        <button class="chip" data-vg="teiru">ています → ている</button>
-        <button class="chip" data-vg="trap">Ngoại lệ (N1*)</button>
+      <div class="lr-ex-strip">
+        <span><ruby>貸<rt>か</rt></ruby><span class="hl">し</span>ます → <b>N1</b></span>
+        <span><ruby>降<rt>ふ</rt></ruby>ります (mưa, N1) ≠ <ruby>降<rt>お</rt></ruby>ります (xuống xe, N2)</span>
       </div>
-      <div class="table-scroll"><table>
-        <thead><tr><th>Nhóm</th><th>Thể ます</th><th>→ V-る</th><th>→ V-た</th><th>Nghĩa</th></tr></thead>
-        <tbody id="verbRuleBody"></tbody>
-      </table></div>
+
+      <div class="lr-cta">
+        <button type="button" class="btn play-now" data-play-g="g2" data-play-l="easy">Luyện phân giỏ N1 / N2 / N3</button>
+        <button type="button" class="btn sec" data-go-step="2">Tiếp: Đổi る / た →</button>
+      </div>
     </div>
 
-    <!-- 5. Visual Noun Phrase Flipper -->
-    <div class="card">
-      <h1>5. Cách đảo ngược Cụm danh từ (Việt ⇄ Nhật)</h1>
-      <div class="muted" style="margin-bottom:6px;">Bấm từng loại để thấy quy tắc: <b>Tiếng Việt N chính đứng TRƯỚC → Tiếng Nhật N chính đứng CUỐI</b>.</div>
-      <div class="chip-bar" id="flipChips"></div>
-      <div class="flip-box">
-        <div>
-          <div class="k-tile-label">Tiếng Việt (N chính đứng TRƯỚC)</div>
-          <div id="flipVi" style="font-size:15px;font-weight:700;margin-top:4px;"></div>
+    <!-- STEP 2: Verb る & た -->
+    <div class="lr-step hidden" data-lr-panel="2">
+      <h2 class="lr-title">Đổi đuôi động từ</h2>
+      <p class="lr-sub">Chọn 1 dạng mỗi lần để dễ nhớ cách đổi đuôi.</p>
+
+      <div class="lr-switch">
+        <button type="button" class="lr-sw-btn active" data-lr-form="ru">ます → る</button>
+        <button type="button" class="lr-sw-btn" data-lr-form="ta">ます → た</button>
+      </div>
+
+      <div data-lr-fpanel="ru" class="lr-rows">
+        <div class="lr-row">
+          <div class="lr-key">Nhóm 2<small>bỏ ます + る</small></div>
+          <div class="jp-line">
+            <span><ruby>食<rt>た</rt></ruby>べ<s>ます</s> → <ruby>食<rt>た</rt></ruby>べる</span>
+            <span><ruby>見<rt>み</rt></ruby><s>ます</s> → <ruby>見<rt>み</rt></ruby>る</span>
+          </div>
         </div>
-        <div class="flip-arrow">⇄</div>
-        <div>
-          <div class="k-tile-label">Tiếng Nhật (N chính đứng SAU)</div>
-          <div id="flipJp" style="font-size:17px;font-weight:700;margin-top:4px;"></div>
+        <div class="lr-row">
+          <div class="lr-key">Nhóm 3<small>học thuộc</small></div>
+          <div class="jp-line">
+            <span>します → する</span>
+            <span><ruby>来<rt>き</rt></ruby>ます → <ruby>来<rt>く</rt></ruby>る</span>
+          </div>
+        </div>
+        <div class="lr-row">
+          <div class="lr-key">Nhóm 1<small>cột い → う</small></div>
+          <div class="lr-9">
+            <div>い → <b>う</b><span>買う</span></div>
+            <div>ち → <b>つ</b><span>待つ</span></div>
+            <div>り → <b>る</b><span>作る</span></div>
+            <div>み → <b>む</b><span>飲む</span></div>
+            <div>び → <b>ぶ</b><span>遊ぶ</span></div>
+            <div>に → <b>ぬ</b><span>死ぬ</span></div>
+            <div>き → <b>く</b><span>書く</span></div>
+            <div>ぎ → <b>ぐ</b><span>泳ぐ</span></div>
+            <div>し → <b>す</b><span>話す</span></div>
+          </div>
         </div>
       </div>
-      <div class="muted" id="flipNote" style="margin-top:8px;text-align:center;"></div>
+
+      <div data-lr-fpanel="ta" class="lr-rows hidden">
+        <div class="lr-row">
+          <div class="lr-key">Nhóm 2<small>bỏ ます + た</small></div>
+          <div class="jp-line">
+            <span><ruby>食<rt>た</rt></ruby>べ<s>ます</s> → <ruby>食<rt>た</rt></ruby>べた</span>
+            <span><ruby>見<rt>み</rt></ruby><s>ます</s> → <ruby>見<rt>み</rt></ruby>た</span>
+          </div>
+        </div>
+        <div class="lr-row">
+          <div class="lr-key">Nhóm 3<small>học thuộc</small></div>
+          <div class="jp-line">
+            <span>します → した</span>
+            <span><ruby>来<rt>き</rt></ruby>ます → <ruby>来<rt>き</rt></ruby>た</span>
+          </div>
+        </div>
+        <div class="lr-row">
+          <div class="lr-key">Nhóm 1<small>5 nhóm đuôi</small></div>
+          <div class="lr-ta-list">
+            <div class="lr-ta-row"><span>い・ち・り</span><b class="out">→ った</b><span class="muted"><ruby>買<rt>か</rt></ruby>った · <ruby>待<rt>ま</rt></ruby>った</span></div>
+            <div class="lr-ta-row"><span>み・び・に</span><b class="out">→ んだ</b><span class="muted"><ruby>飲<rt>の</rt></ruby>んだ · <ruby>遊<rt>あそ</rt></ruby>んだ</span></div>
+            <div class="lr-ta-row"><span>き</span><b class="out">→ いた</b><span class="muted"><ruby>書<rt>か</rt></ruby>いた · <ruby>聞<rt>き</rt></ruby>いた</span></div>
+            <div class="lr-ta-row"><span>ぎ</span><b class="out">→ いだ</b><span class="muted"><ruby>泳<rt>およ</rt></ruby>いだ · <ruby>脱<rt>ぬ</rt></ruby>いだ</span></div>
+            <div class="lr-ta-row"><span>し</span><b class="out">→ した</b><span class="muted"><ruby>話<rt>はな</rt></ruby>した · <ruby>出<rt>だ</rt></ruby>した</span></div>
+          </div>
+        </div>
+        <div class="lr-trap">
+          <div class="lr-key">Ngoại lệ</div>
+          <div class="jp-sub"><b><ruby>行<rt>い</rt></ruby>きます → <ruby>行<rt>い</rt></ruby>った</b> (không phải 行いた). Chú ý: <ruby>言<rt>い</rt></ruby>った · <ruby>行<rt>い</rt></ruby>った · <ruby>要<rt>い</rt></ruby>った đều đọc <b>いった</b>.</div>
+        </div>
+      </div>
+
+      <details class="lr-more">
+        <summary>Bảng tra nhanh động từ</summary>
+        <div class="chip-bar" id="verbRuleFilter">
+          <button class="chip active" data-vg="all">Tiêu biểu</button>
+          <button class="chip" data-vg="1">Nhóm 1</button>
+          <button class="chip" data-vg="2">Nhóm 2</button>
+          <button class="chip" data-vg="3">Nhóm 3</button>
+          <button class="chip" data-vg="teiru">ている</button>
+          <button class="chip" data-vg="trap">Bẫy N1*</button>
+        </div>
+        <div class="table-scroll"><table>
+          <thead><tr><th>Nhóm</th><th>ます</th><th>→ る</th><th>→ た</th><th>Nghĩa</th></tr></thead>
+          <tbody id="verbRuleBody"></tbody>
+        </table></div>
+      </details>
+
+      <div class="lr-cta">
+        <button type="button" class="btn play-now" data-play-g="g1" data-play-l="n2">Luyện thay đuôi る / た</button>
+        <button type="button" class="btn sec" data-go-step="3">Tiếp: Tính từ い / な →</button>
+      </div>
+    </div>
+
+    <!-- STEP 3: Adjectives い vs な -->
+    <div class="lr-step hidden" data-lr-panel="3">
+      <h2 class="lr-title">Phân biệt tính từ い và な</h2>
+      <p class="lr-sub">Có chữ <b>い đứng ngoài Kanji</b> là đuôi い; còn lại là đuôi な.</p>
+
+      <div class="lr-cols">
+        <div class="lr-col">
+          <h3>Đuôi い</h3>
+          <p><ruby>寒<rt>さむ</rt></ruby>い → <b><ruby>寒<rt>さむ</rt></ruby>い</b><ruby>国<rt>くに</rt></ruby></p>
+          <p>phủ định → <b><ruby>寒<rt>さむ</rt></ruby>くない</b><ruby>国<rt>くに</rt></ruby></p>
+          <p class="muted" style="font-size:13.5px;">Ngoại lệ: いい → よくない</p>
+        </div>
+        <div class="lr-col">
+          <h3>Đuôi な</h3>
+          <p><ruby>静<rt>しず</rt></ruby>か → <b><ruby>静<rt>しず</rt></ruby>かな</b><ruby>町<rt>まち</rt></ruby></p>
+          <p>phủ định → <b><ruby>静<rt>しず</rt></ruby>かじゃない</b><ruby>町<rt>まち</rt></ruby></p>
+          <p class="muted" style="font-size:13.5px;">Lịch sự: じゃない = ではない</p>
+        </div>
+      </div>
+
+      <div class="lr-trap" style="margin-top:14px;">
+        <div class="lr-key">5 từ bẫy</div>
+        <div class="jp-sub">Kết thúc bằng <b>い</b> nhưng là đuôi <b>な</b>:<br/><b>きれい</b> (đẹp) · <b><ruby>有名<rt>ゆうめい</rt></ruby></b> (nổi tiếng) · <b><ruby>嫌<rt>きら</rt></ruby>い</b> (ghét) · <b><ruby>丁寧<rt>ていねい</rt></ruby></b> (lịch sự) · <b><ruby>得意<rt>とくい</rt></ruby></b> (giỏi về)<br/><span style="color:#7f1d1d;">Cả <ruby>好<rt>す</rt></ruby>き · <ruby>上手<rt>じょうず</rt></ruby> · <ruby>下手<rt>へた</rt></ruby> cũng là đuôi な.</span></div>
+      </div>
+
+      <details class="lr-more">
+        <summary>Cặp từ dễ nhầm &amp; bảng 20 tính từ</summary>
+        <div class="jp-sub" style="margin:6px 0 10px;">
+          <ruby>早<rt>はや</rt></ruby>い (sớm) ≠ <ruby>速<rt>はや</rt></ruby>い (nhanh) &nbsp;·&nbsp;
+          <ruby>暑<rt>あつ</rt></ruby>い (nóng trời) ≠ <ruby>熱<rt>あつ</rt></ruby>い (nóng đồ) &nbsp;·&nbsp;
+          <ruby>寒<rt>さむ</rt></ruby>い (lạnh trời) ≠ <ruby>冷<rt>つめ</rt></ruby>たい (lạnh đồ) &nbsp;·&nbsp;
+          <ruby>易<rt>やさ</rt></ruby>しい (dễ) ≠ <ruby>優<rt>やさ</rt></ruby>しい (hiền)
+        </div>
+        <div class="chip-bar" id="adjFilterBar">
+          <button class="chip active" data-af="all">Tất cả (20)</button>
+          <button class="chip" data-af="na">Đuôi な (10)</button>
+          <button class="chip" data-af="i">Đuôi い (10)</button>
+        </div>
+        <div class="table-scroll"><table>
+          <thead><tr><th>Từ gốc</th><th>＋</th><th>−</th><th>Nghĩa</th></tr></thead>
+          <tbody id="adjRuleBody"></tbody>
+        </table></div>
+      </details>
+
+      <div class="lr-cta">
+        <button type="button" class="btn play-now" data-play-g="g3" data-play-l="basic">Luyện thật / bẫy い vs な</button>
+        <button type="button" class="btn sec" data-go-step="4">Tiếp: Cụm danh từ →</button>
+      </div>
+    </div>
+
+    <!-- STEP 4: Noun Phrases -->
+    <div class="lr-step hidden" data-lr-panel="4">
+      <h2 class="lr-title">Ghép cụm danh từ</h2>
+      <p class="lr-sub">Luôn <b>lật ngược</b>: phần mô tả đứng trước, danh từ chính đứng cuối.</p>
+
+      <div class="lr-flip">
+        <span><b>sách</b> <span class="muted">mới</span></span>
+        <span style="color:#1d4ed8;font-weight:700;">⇄</span>
+        <span><span class="muted"><ruby>新<rt>あたら</rt></ruby>しい</span> <b><ruby>本<rt>ほん</rt></ruby></b></span>
+      </div>
+
+      <div class="lr-rows">
+        <div class="lr-row"><div class="lr-key">い + N</div><div class="jp-line"><span>sách mới → <b><ruby>新<rt>あたら</rt></ruby>しい<ruby>本<rt>ほん</rt></ruby></b></span></div></div>
+        <div class="lr-row"><div class="lr-key">な + N</div><div class="jp-line"><span>hoa đẹp → <b>きれいな<ruby>花<rt>はな</rt></ruby></b></span></div></div>
+        <div class="lr-row"><div class="lr-key">N の N</div><div class="jp-line"><span>GV tiếng Nhật → <b><ruby>日本語<rt>にほんご</rt></ruby>の<ruby>先生<rt>せんせい</rt></ruby></b></span></div></div>
+        <div class="lr-row">
+          <div class="lr-key">V ngắn + N<small>bỏ ます/の/な</small></div>
+          <div class="lr-val">
+            <div class="jp-line" style="font-size:17px;">
+              <span><ruby>食<rt>た</rt></ruby>べるケーキ</span>
+              <span><ruby>立<rt>た</rt></ruby>っている<ruby>人<rt>ひと</rt></ruby></span>
+              <span><ruby>知<rt>し</rt></ruby>らない<ruby>人<rt>ひと</rt></ruby></span>
+            </div>
+            <div class="jp-sub">bánh sẽ ăn · người đang đứng · người không biết</div>
+          </div>
+        </div>
+      </div>
+
+      <details class="lr-more">
+        <summary>Lật thử Việt ⇄ Nhật &amp; Tính từ + Động từ</summary>
+        <div class="chip-bar" id="flipChips"></div>
+        <div class="flip-box">
+          <div><div class="k-tile-label">Tiếng Việt</div><div id="flipVi" style="font-size:14.5px;font-weight:700;margin-top:4px;"></div></div>
+          <div class="flip-arrow">⇄</div>
+          <div><div class="k-tile-label">Tiếng Nhật</div><div id="flipJp" style="font-size:16px;font-weight:700;margin-top:4px;"></div></div>
+        </div>
+        <div class="muted" id="flipNote" style="margin:6px 0 12px;text-align:center;"></div>
+        <div class="jp-sub">
+          <b>Tính từ + Động từ:</b> &nbsp;
+          <ruby>早<rt>はや</rt></ruby>い → <ruby>早<rt>はや</rt></ruby><b>く</b><ruby>起<rt>お</rt></ruby>きます &nbsp;·&nbsp;
+          <ruby>静<rt>しず</rt></ruby>か → <ruby>静<rt>しず</rt></ruby>か<b>に</b><ruby>歩<rt>ある</rt></ruby>きます &nbsp;·&nbsp;
+          いい → <b>よく</b>わかります
+        </div>
+      </details>
+
+      <div class="lr-cta">
+        <button type="button" class="btn play-now" data-play-g="g4" data-play-l="i">Luyện lật ô cụm danh từ</button>
+        <button type="button" class="btn sec" id="lrGoQuiz">Sang Kiểm tra →</button>
+      </div>
     </div>
   </section>
 
   <!-- HISTORY -->
   <section id="vHistory" class="hidden">
+    <div class="sec-banner hist">
+      <b>🏆 Tiến độ Mini Game &amp; Điểm kiểm tra</b>
+      <span>Tự lưu trên thiết bị này</span>
+    </div>
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;flex-wrap:wrap;">
+        <h1 style="margin:0;border:none;padding:0;">Thành tích 4 Mini Game</h1>
+        <button class="link-btn" id="clearGameBtn">Đặt lại game</button>
+      </div>
+      <div id="gameProgBody"></div>
+    </div>
     <div class="card">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-        <h1 style="margin:0;">Lịch sử điểm</h1>
+        <h1 style="margin:0;border:none;padding:0;">Lịch sử điểm kiểm tra</h1>
         <button class="link-btn" id="clearHistBtn">Xóa</button>
       </div>
       <div id="histBody"></div>
@@ -737,7 +1251,7 @@ const AN_PAIRS = [
   [0,0],[0,6],[0,7],[1,0],[1,6],[2,1],[2,5],[2,6],[3,1],[3,7],
   [4,0],[4,6],[4,7],[5,4],[5,5],[5,7],[6,3],[6,8],[6,9],[7,4],
   [7,5],[8,1],[9,1],[9,2],[10,1],[10,2],[10,9],[11,2],[11,5],[12,1],
-  [12,2],[12,9],[13,3],[13,4],[13,5],[14,5],[14,6],[14,8],[15,3],[16,3],
+  [12,2],[12,9],[13,3],[13,4],[13,5],[14,5],[14,6],[14,7],[15,3],[16,3],
   [17,0],[17,4],[17,9],[18,4],[19,0],[19,4],[0,8],[12,5],[13,8],[14,2]
 ];
 AN_PAIRS.forEach(([ai, ni], idx) => {
@@ -753,9 +1267,14 @@ AN_PAIRS.forEach(([ai, ni], idx) => {
     sentence: `これは ___ <ruby>${n.w}<rt>${n.r}</rt></ruby>です。`,
     meaning: `Đây là ${n.m} ${a.m.replace(" (bẫy)","")}.`,
     answer: ans, accept: [ans, ansR], options: opts,
-    explain: a.t === "i"
+    explain: (a.t === "i"
       ? `${a.w} (${a.r}) là tính từ đuôi い → giữ nguyên い trước danh từ.`
-      : `${a.w} (${a.r}) là tính từ đuôi な → thêm な trước danh từ.`,
+      : `${a.w} (${a.r}) là tính từ đuôi な → thêm な trước danh từ.`) +
+      (a.w === "暑い" ? " (暑い = nóng thời tiết/không khí; đồ vật nóng dùng 熱い)."
+        : a.w === "寒い" ? " (寒い = lạnh thời tiết/không khí; đồ vật lạnh dùng 冷たい)."
+        : a.w === "好き" || a.w === "嫌い" ? " (dù dịch như động từ nhưng là tính từ な)."
+        : a.w === "きれい" || a.w === "有名" ? " (kết thúc bằng い nhưng là tính từ な!)."
+        : ""),
     vocab: [{w:a.w,f:a.r,m:a.m},{w:n.w,f:n.r,m:n.m}]
   });
 });
@@ -768,8 +1287,8 @@ const AV_ITEMS = [
   ["小さい","ちいさい","i","nhỏ","切ります","きります","cắt","野菜を","やさいを","rau"],
   ["安い","やすい","i","rẻ","買います","かいます","mua","これを","これを","cái này"],
   ["高い","たかい","i","đắt","売ります","うります","bán","車を","くるまを","xe ô tô"],
-  ["いい","いい","i","rõ/tốt","わかります","わかります","hiểu","よく","よく","rõ"],
-  ["いい","いい","i","ngon/tốt","寝ます","ねます","ngủ","きのう","きのう","hôm qua"],
+  ["いい","いい","i","rõ/tốt","わかります","わかります","hiểu","日本語が","にほんごが","tiếng Nhật"],
+  ["いい","いい","i","ngon/tốt","寝ました","ねました","đã ngủ","きのう","きのう","hôm qua"],
   ["おいしい","おいしい","i","ngon","食べます","たべます","ăn","毎日","まいにち","mỗi ngày"],
   ["新しい","あたらしい","i","mới","なります","なります","trở nên","町が","まちが","thị trấn"],
   ["古い","ふるい","i","cũ","なります","なります","trở nên","家が","いえが","nhà"],
@@ -801,7 +1320,7 @@ const AV_ITEMS = [
   ["丁寧","ていねい","na","cẩn thận","教えます","おしえます","dạy","先生が","せんせいが","giáo viên"],
   ["丁寧","ていねい","na","cẩn thận","書きます","かきます","viết","メールを","メールを","email"],
   ["簡単","かんたん","na","đơn giản","作ります","つくります","làm","料理を","りょうりを","món ăn"],
-  ["簡単","かんたん","na","đơn giản","わかります","わかります","hiểu","問題が","もんだいが","bài tập"],
+  ["簡単","かんたん","na","đơn giản","できます","できます","làm được","問題が","もんだいが","bài tập"],
   ["元気","げんき","na","khỏe mạnh","なります","なります","trở nên","母が","ははが","mẹ"],
   ["元気","げんき","na","hoạt bát","遊びます","あそびます","chơi","子どもが","こどもが","trẻ em"],
   ["元気","げんき","na","khỏe","働きます","はたらきます","làm việc","父が","ちちが","bố"],
@@ -825,10 +1344,16 @@ const BANK_ADJ_VERB = AV_ITEMS.map(([aw,ar,at,am,vw,vr,vm,cw,cr,cm], i) => {
     sentence: `<ruby>${cw}<rt>${cr}</rt></ruby> ___ <ruby>${vw}<rt>${vr}</rt></ruby>。`,
     meaning: `${cm} · ${vm} (${am})`,
     answer: ans, accept: [ans, ansR], options: opts,
-    explain: at === "i"
+    explain: (at === "i"
       ? (aw === "いい" ? "Ngoại lệ: いい → よく + động từ." : `${aw} (đuôi い) → bỏ い thêm く → ${ans}.`)
-      : `${aw} (đuôi な) → thêm に trước động từ → ${ans}.`,
-    vocab: [{w:aw,f:ar,m:am},{w:vw,f:vr,m:vm},{w:cw.replace(/[をがにへで]/g,""),f:cr.replace(/[をがにへで]/g,""),m:cm}]
+      : `${aw} (đuôi な) → thêm に trước động từ → ${ans}.`) +
+      (aw === "早い" ? " (早い = sớm về thời gian; 速い = nhanh về tốc độ)."
+        : aw === "速い" ? " (速い = nhanh về tốc độ; 早い = sớm về thời gian)."
+        : aw === "きれい" || aw === "有名" ? " (từ bẫy: đuôi な dù kết thúc bằng い)."
+        : aw === "好き" ? " (好き đi với trợ từ が, không dùng を)."
+        : cw === "図書館を" ? " (di chuyển qua/trong một không gian với 歩きます dùng を)."
+        : ""),
+    vocab: [{w:aw,f:ar,m:am},{w:vw,f:vr,m:vm},{w:cw.replace(/[をはがにへで]$/g,""),f:cr.replace(/[をはがにへで]$/g,""),m:cm}]
   };
 });
 
@@ -847,7 +1372,7 @@ const NN_ITEMS = [
   ["今週","こんしゅう","tuần này","予定","よてい","kế hoạch"],["来週","らいしゅう","tuần sau","会議","かいぎ","cuộc họp"],["去年","きょねん","năm ngoái","写真","しゃしん","bức ảnh"],
   ["朝","あさ","buổi sáng","ニュース","ニュース","tin tức"],["昼","ひる","buổi trưa","ご飯","ごはん","cơm"],["夜","よる","buổi tối","電車","でんしゃ","tàu điện"],
   ["誕生日","たんじょうび","sinh nhật","プレゼント","プレゼント","món quà"],["クリスマス","クリスマス","Giáng sinh","ケーキ","ケーキ","bánh kem"],["夏","なつ","mùa hè","休み","やすみ","kỳ nghỉ"],
-  ["会社","かいしゃ","công ty","社員","しゃいん","nhân viên"],["会社","かいしゃ","công ty","パソコン","パソコン","máy tính"],["大学","だいがく","đại học","学生","がくせい","sinh viên"],
+  ["銀行","ぎんこう","ngân hàng","社員","しゃいん","nhân viên"],["会社","かいしゃ","công ty","パソコン","パソコン","máy tính"],["ベトナム","ベトナム","Việt Nam","学生","がくせい","sinh viên"],
   ["トヨタ","トヨタ","Toyota","車","くるま","xe hơi"],["アップル","アップル","Apple","スマホ","スマホ","điện thoại"],["パソコン","パソコン","máy tính","キーボード","キーボード","bàn phím"],
   ["車","くるま","ô tô","かぎ","かぎ","chìa khóa"],["ドア","ドア","cánh cửa","前","まえ","phía trước"],["漢字","かんじ","chữ Hán","練習","れんしゅう","luyện tập"],
   ["旅行","りょこう","du lịch","写真","しゃしん","ảnh"],["健康","けんこう","sức khỏe","ため","ため","vì / cho"]
@@ -862,7 +1387,7 @@ const BANK_NOUN_NOUN = NN_ITEMS.map(([n1,r1,m1,n2,r2,m2], i) => {
     meaning: `${m2} của/liên quan đến ${m1}.`,
     answer: ans, accept: [ans, ansR],
     options: [ans, `${n2}の${n1}`, `${n1}な${n2}`, `${n1}に${n2}`],
-    explain: `Danh từ chính (${n2}) đứng sau, nối bằng trợ từ の: ${n1}の${n2}.`,
+    explain: `Danh từ chính (${n2}) đứng sau, nối bằng trợ từ の: ${n1}の${n2}.` + (n1 === "夏" && n2 === "休み" ? " (Giao tiếp thường rút gọn thành 夏休み, bỏ の.)" : ""),
     vocab: [{w:n1,f:r1,m:m1},{w:n2,f:r2,m:m2}]
   };
 });
@@ -883,7 +1408,7 @@ const VERBS_50 = [
   [1,"乗ります","のります","乗る","のる","lên xe","N1: り → る"],
   [1,"撮ります","とります","撮る","とる","chụp ảnh","N1: り → る"],
   [1,"売ります","うります","売る","うる","bán","N1: り → る"],
-  [1,"降ります","ふります","降る","ふる","rơi (mưa)","N1: り → る"],
+  [1,"降ります","ふります","降る","ふる","rơi (mưa)","N1: り → る (khác 降ります/おります = xuống xe, N2)"],
   [1,"飲みます","のみます","飲む","のむ","uống","N1: み → む"],
   [1,"読みます","よみます","読む","よむ","đọc","N1: み → む"],
   [1,"休みます","やすみます","休む","やすむ","nghỉ ngơi","N1: み → む"],
@@ -895,14 +1420,14 @@ const VERBS_50 = [
   [1,"聞きます","ききます","聞く","きく","nghe/hỏi","N1: き → く"],
   [1,"歩きます","あるきます","歩く","あるく","đi bộ","N1: き → く"],
   [1,"働きます","はたらきます","働く","はたらく","làm việc","N1: き → く"],
-  [1,"行きます","いきます","行く","いく","đi","N1: き → く (không phải N3)"],
+  [1,"行きます","いきます","行く","いく","đi","N1: き → く (đừng nhầm N3 với 来ます/きます)"],
   [1,"泳ぎます","およぎます","泳ぐ","およぐ","bơi","N1: ぎ → ぐ"],
   [1,"脱ぎます","ぬぎます","脱ぐ","ぬぐ","cởi","N1: ぎ → ぐ"],
   [1,"話します","はなします","話す","はなす","nói chuyện","N1: し → す"],
   [1,"出します","だします","出す","だす","nộp/lấy ra","N1: し → す"],
   [1,"帰ります","かえります","帰る","かえる","về","Ngoại lệ N1: り → る"],
   [1,"入ります","はいります","入る","はいる","vào","Ngoại lệ N1: り → る"],
-  [1,"切ります","きります","切る","きる","cắt","Ngoại lệ N1: り → る"],
+  [1,"切ります","きります","切る","きる","cắt","Ngoại lệ N1: り → る (khác 着る N2, 来る N3)"],
   [1,"知ります","しります","知る","しる","biết","Ngoại lệ N1: り → る"],
   [1,"走ります","はしります","走る","はしる","chạy","Ngoại lệ N1: り → る"],
   [1,"要ります","いります","要る","いる","cần","Ngoại lệ N1: り → る"],
@@ -912,10 +1437,10 @@ const VERBS_50 = [
   [2,"教えます","おしえます","教える","おしえる","dạy","N2: bỏ ます + る"],
   [2,"見ます","みます","見る","みる","xem","N2 đặc biệt: bỏ ます + る"],
   [2,"起きます","おきます","起きる","おきる","thức dậy","N2 đặc biệt: bỏ ます + る"],
-  [2,"借ります","かります","借りる","かりる","mượn","N2 đặc biệt: bỏ ます + る"],
+  [2,"借ります","かります","借りる","かりる","mượn","N2 đặc biệt: bỏ ます + る (khác 帰る N1)"],
   [2,"浴びます","あびます","浴びる","あびる","tắm","N2 đặc biệt: bỏ ます + る"],
-  [2,"降ります","おります","降りる","おりる","xuống xe","N2 đặc biệt: bỏ ます + る"],
-  [2,"着ます","きます","着る","きる","mặc","N2 đặc biệt: bỏ ます + る"],
+  [2,"降ります","おります","降りる","おりる","xuống xe","N2 đặc biệt: bỏ ます + る (khác 降る/ふる = mưa rơi, N1)"],
+  [2,"着ます","きます","着る","きる","mặc","N2 đặc biệt: bỏ ます + る (khác 切る N1, 来る N3)"],
   [3,"します","します","する","する","làm","N3 bất quy tắc"],
   [3,"来ます","きます","来る","くる","đến","N3 bất quy tắc"],
   [3,"勉強します","べんきょうします","勉強する","べんきょうする","học","N3: N + する"]
@@ -944,7 +1469,7 @@ const BANK_VERB_DICT = VERBS_50.map(([g, masu, mr, dict, dr, mean, rule], i) => 
     meaning: `Nhóm ${g} · Nghĩa: ${mean}`,
     answer: dict, accept: [dict, dr],
     options: [dict, ...Array.from(wSet).filter(x => x !== dict).slice(0, 3)],
-    explain: `${rule}. (${masu} → ${dict} / ${dr})`,
+    explain: `${rule}. (<ruby>${masu}<rt>${mr}</rt></ruby> → <ruby>${dict}<rt>${dr}</rt></ruby> / ${dr})`,
     vocab: [{w:masu,f:mr,m:`${mean} (thể ます)`},{w:dict,f:dr,m:`${mean} (thể từ điển)`}]
   };
 });
@@ -961,7 +1486,7 @@ const VN_SEEDS = [
   ["飲む","のむ","uống","人","ひと","người","ない","飲まない","のまない"],
   ["買う","かう","mua","本","ほん","sách","る"],
   ["買う","かう","mua","服","ふく","quần áo","る"],
-  ["買う","かう","mua","人","ひと","người","ている","買っている","かっている"],
+  ["買い物をする","かいものをする","đi mua sắm","人","ひと","người","ている","買い物をしている","かいものをしている"],
   ["読む","よむ","đọc","新聞","しんぶん","báo","る"],
   ["読む","よむ","đọc","本","ほん","sách","ている","読んでいる","よんでいる"],
   ["書く","かく","viết","手紙","てがみ","thư","る"],
@@ -1038,7 +1563,7 @@ const NP_ITEMS = [
   ["Hôm qua tôi gặp một người rất tốt bụng.", "người rất tốt bụng", "người", "Tính từ + Danh từ", "とても親切な人", "とてもしんせつなひと", "Hôm qua tôi gặp", "tôi gặp một", "rất tốt bụng", [{w:"親切",f:"しんせつ",m:"tốt bụng (な-adj)"},{w:"人",f:"ひと",m:"người"}]],
   ["Mẹ tôi không nấu món ăn cay.", "món ăn cay", "món ăn", "Tính từ + Danh từ", "辛い料理", "からいりょうり", "Mẹ tôi không nấu", "không nấu món", "tôi không cay", [{w:"辛い",f:"からい",m:"cay"},{w:"料理",f:"りょうり",m:"món ăn"}]],
   ["Chiều nay tôi làm bài tập không khó.", "bài tập không khó", "bài tập", "Tính từ + Danh từ", "難しくない宿題", "むずかしくないしゅくだい", "Chiều nay tôi làm", "làm bài tập", "tôi không khó", [{w:"難しい",f:"むずかしい",m:"khó"},{w:"宿題",f:"しゅくだい",m:"bài tập"}]],
-  ["Anh ấy đang tìm cái cặp màu đen nhỏ.", "cái cặp màu đen nhỏ", "cặp", "Tính từ + Danh từ", "小さい黒いカバン", "ちいさいくろいカバン", "Anh ấy đang tìm", "đang tìm cái", "màu đen tìm", [{w:"小さい",f:"ちいさい",m:"nhỏ"},{w:"黒い",f:"くろい",m:"đen"},{w:"カバン",f:"カバン",m:"cặp"}]],
+  ["Anh ấy đang tìm cái cặp màu đen nhỏ.", "cái cặp màu đen nhỏ", "cặp", "Tính từ + Danh từ", "小さくて黒いカバン", "ちいさくてくろいカバン", "Anh ấy đang tìm", "đang tìm cái", "màu đen tìm", [{w:"小さい",f:"ちいさい",m:"nhỏ (→小さくて)"},{w:"黒い",f:"くろい",m:"đen"},{w:"カバン",f:"カバン",m:"cặp"}]],
   ["Tôi muốn uống ly trà nóng.", "ly trà nóng", "trà", "Tính từ + Danh từ", "熱いお茶", "あついおちゃ", "Tôi muốn uống", "muốn uống ly", "trà muốn uống", [{w:"熱い",f:"あつい",m:"nóng"},{w:"お茶",f:"おちゃ",m:"trà"}]],
   ["Họ thích nghe những bài hát nổi tiếng.", "bài hát nổi tiếng", "bài hát", "Tính từ + Danh từ", "有名な歌", "ゆうめいなうた", "Họ thích nghe", "thích nghe những", "nổi tiếng nghe", [{w:"有名",f:"ゆうめい",m:"nổi tiếng (な-adj)"},{w:"歌",f:"うた",m:"bài hát"}]],
   ["Trong lớp có nhiều học sinh hoạt bát.", "học sinh hoạt bát", "học sinh", "Tính từ + Danh từ", "元気な学生", "げんきながくせい", "Trong lớp có nhiều", "lớp có nhiều", "nhiều hoạt bát", [{w:"元気",f:"げんき",m:"khỏe mạnh, hoạt bát"},{w:"学生",f:"がくせい",m:"học sinh"}]],
@@ -1053,12 +1578,12 @@ const NP_ITEMS = [
   ["Tôi muốn đi đến nơi không có ai.", "nơi không có ai", "nơi", "Động từ + Danh từ", "だれもいない所", "だれもいないところ", "Tôi muốn đi đến", "muốn đi đến nơi", "không có ai muốn", [{w:"いる",f:"いる",m:"có người (→いない)"},{w:"所",f:"ところ",m:"nơi"}]],
   ["Đây là máy ảnh dùng để chụp phong cảnh.", "máy ảnh dùng để chụp phong cảnh", "máy ảnh", "Động từ + Danh từ", "写真を撮るカメラ", "しゃしんをとるカメラ", "Đây là", "dùng để chụp phong cảnh", "chụp phong cảnh", [{w:"撮る",f:"とる",m:"chụp"},{w:"写真",f:"しゃしん",m:"bức ảnh"}]],
   ["Gần đây tôi không có thời gian ngủ.", "thời gian ngủ", "thời gian", "Động từ + Danh từ", "寝る時間", "ねるじかん", "Gần đây tôi không", "không có thời gian", "Gần đây tôi", [{w:"寝る",f:"ねる",m:"ngủ"},{w:"時間",f:"じかん",m:"thời gian"}]],
-  ["Đây là quyển sách tôi muốn mượn ở thư viện.", "quyển sách tôi muốn mượn ở thư viện", "sách", "Động từ + Danh từ", "図書館で借りる本", "としょかんでかりるほん", "Đây là", "mượn ở thư viện", "muốn mượn ở", [{w:"借りる",f:"かりる",m:"mượn"},{w:"図書館",f:"としょかん",m:"thư viện"}]],
+  ["Đây là quyển sách tôi sẽ mượn ở thư viện.", "quyển sách tôi sẽ mượn ở thư viện", "sách", "Động từ + Danh từ", "図書館で借りる本", "としょかんでかりるほん", "Đây là", "mượn ở thư viện", "sẽ mượn ở", [{w:"借りる",f:"かりる",m:"mượn"},{w:"図書館",f:"としょかん",m:"thư viện"}]],
   ["Xe buýt đi sân bay sắp đến rồi.", "xe buýt đi sân bay", "xe buýt", "Động từ + Danh từ", "空港へ行くバス", "くうこうへいくバス", "sắp đến rồi", "đi sân bay sắp", "sân bay sắp đến", [{w:"行く",f:"いく",m:"đi"},{w:"空港",f:"くうこう",m:"sân bay"}]],
   ["Người không biết chữ Hán cũng rất nhiều.", "người không biết chữ Hán", "người", "Động từ + Danh từ", "漢字を知らない人", "かんじをしらないひと", "cũng rất nhiều", "không biết chữ Hán", "chữ Hán cũng nhiều", [{w:"知る",f:"しる",m:"biết (→知らない)"},{w:"漢字",f:"かんじ",m:"chữ Hán"}]],
   ["Bộ phim tôi đang xem rất thú vị.", "bộ phim tôi đang xem", "phim", "Động từ + Danh từ", "見ている映画", "みているえいが", "rất thú vị", "tôi đang xem", "đang xem rất thú vị", [{w:"見ている",f:"みている",m:"đang xem"},{w:"映画",f:"えいが",m:"bộ phim"}]],
   ["Quán ăn tôi thường đi rất rẻ.", "quán ăn tôi thường đi", "quán ăn", "Động từ + Danh từ", "よく行くレストラン", "よくいくレストラン", "rất rẻ", "tôi thường đi", "thường đi rất rẻ", [{w:"行く",f:"いく",m:"đi"},{w:"レストラン",f:"レストラン",m:"quán ăn"}]],
-  ["Tôi đang tìm căn phòng có thể nuôi mèo.", "căn phòng có thể nuôi mèo", "phòng", "Động từ + Danh từ", "猫を飼える部屋", "ねこをかえるへや", "Tôi đang tìm", "có thể nuôi mèo", "đang tìm căn", [{w:"猫",f:"ねこ",m:"mèo"},{w:"部屋",f:"へや",m:"phòng"}]],
+  ["Tôi đang tìm căn phòng có mèo.", "căn phòng có mèo", "phòng", "Động từ + Danh từ", "猫がいる部屋", "ねこがいるへや", "Tôi đang tìm", "có mèo", "đang tìm căn", [{w:"猫",f:"ねこ",m:"mèo"},{w:"いる",f:"いる",m:"có (người/động vật)"},{w:"部屋",f:"へや",m:"phòng"}]],
   ["Đây là chiếc đồng hồ tôi hay đeo.", "chiếc đồng hồ tôi hay đeo", "đồng hồ", "Động từ + Danh từ", "いつも使う時計", "いつもつかうとけい", "Đây là", "tôi hay đeo", "Đây là chiếc", [{w:"使う",f:"つかう",m:"dùng"},{w:"時計",f:"とけい",m:"đồng hồ"}]],
   ["Đây là từ vựng tôi đang học.", "từ vựng tôi đang học", "từ vựng", "Động từ + Danh từ", "勉強している言葉", "べんきょうしていることば", "Đây là", "tôi đang học", "đang học", [{w:"勉強している",f:"べんきょうしている",m:"đang học"},{w:"言葉",f:"ことば",m:"từ vựng"}]],
   ["Tôi thích ăn cái bánh chị làm.", "cái bánh chị làm", "bánh", "Động từ + Danh từ", "姉が作るケーキ", "あねがつくるケーキ", "Tôi thích ăn", "thích ăn cái", "chị làm", [{w:"作る",f:"つくる",m:"làm"},{w:"ケーキ",f:"ケーキ",m:"bánh kem"}]],
@@ -1091,7 +1616,10 @@ const BANK_NP_DETECT = NP_ITEMS.map(([vi, ans, head, kind, jp, jr, w1, w2, w3, v
   answer: ans,
   accept: [ans, ans.toLowerCase()],
   options: [ans, w1, w2, w3],
-  explain: `Cụm danh từ là "${ans}" (danh từ chính: "${head}", loại: ${kind}). Tiếng Nhật đảo ngược thành: ${jp} (${jr}).`,
+  explain: `Cụm danh từ là "${ans}" (danh từ chính: "${head}", loại: ${kind}). Tiếng Nhật đảo ngược thành: ${jp} (${jr}).` +
+    (jp === "小さくて黒いカバン" ? " (2 tính từ い nối với nhau phải chia tính từ trước sang thể て: 小さい → 小さくて.)"
+      : /^(những |ly |loại )/.test(ans) ? " (Khi dịch sang tiếng Nhật không đếm số lượng cụ thể thì bỏ lượng từ những/ly/loại.)"
+      : ""),
   vocab: [{ w: jp, f: jr, m: ans }, ...vocab]
 }));
 
@@ -1218,7 +1746,7 @@ const TA_50 = [
   [1,"買います","かいます","買った","かった","mua","tta","い → った"],
   [1,"会います","あいます","会った","あった","gặp","tta","い → った"],
   [1,"使います","つかいます","使った","つかった","sử dụng","tta","い → った"],
-  [1,"言います","いいます","言った","いった","nói","tta","い → った"],
+  [1,"言います","いいます","言った","いった","nói","tta","い → った (cùng đọc いった với 行った/要った)"],
   [1,"洗います","あらいます","洗った","あらった","rửa","tta","い → った"],
   [1,"歌います","うたいます","歌った","うたった","hát","tta","い → った"],
   [1,"習います","ならいます","習った","ならった","học (từ ai)","tta","い → った"],
@@ -1229,7 +1757,7 @@ const TA_50 = [
   [1,"乗ります","のります","乗った","のった","lên xe","tta","り → った"],
   [1,"撮ります","とります","撮った","とった","chụp ảnh","tta","り → った"],
   [1,"売ります","うります","売った","うった","bán","tta","り → った"],
-  [1,"降ります","ふります","降った","ふった","rơi (mưa)","tta","り → った"],
+  [1,"降ります","ふります","降った","ふった","rơi (mưa)","tta","り → った (khác 降ります/おります = xuống xe, N2)"],
   [1,"飲みます","のみます","飲んだ","のんだ","uống","nda","み → んだ"],
   [1,"読みます","よみます","読んだ","よんだ","đọc","nda","み → んだ"],
   [1,"休みます","やすみます","休んだ","やすんだ","nghỉ ngơi","nda","み → んだ"],
@@ -1241,27 +1769,27 @@ const TA_50 = [
   [1,"聞きます","ききます","聞いた","きいた","nghe / hỏi","ita","き → いた"],
   [1,"歩きます","あるきます","歩いた","あるいた","đi bộ","ita","き → いた"],
   [1,"働きます","はたらきます","働いた","はたらいた","làm việc","ita","き → いた"],
-  [1,"行きます","いきます","行った","いった","đi","tta","Ngoại lệ: 行きます → 行った (không phải 行いた!)"],
+  [1,"行きます","いきます","行った","いった","đi","tta","Ngoại lệ: 行きます → 行った (không phải 行いた!; cùng đọc いった với 言った/要った)"],
   [1,"泳ぎます","およぎます","泳いだ","およいだ","bơi","ita","ぎ → いだ"],
   [1,"脱ぎます","ぬぎます","脱いだ","ぬいだ","cởi","ita","ぎ → いだ"],
   [1,"話します","はなします","話した","はなした","nói chuyện","shita","し → した"],
   [1,"出します","だします","出した","だした","nộp / lấy ra","shita","し → した"],
   [1,"帰ります","かえります","帰った","かえった","về","tta","Ngoại lệ N1: り → った"],
   [1,"入ります","はいります","入った","はいった","vào","tta","Ngoại lệ N1: り → った"],
-  [1,"切ります","きります","切った","きった","cắt","tta","Ngoại lệ N1: り → った"],
+  [1,"切ります","きります","切った","きった","cắt","tta","Ngoại lệ N1: り → った (khác 着る N2, 来る N3)"],
   [1,"知ります","しります","知った","しった","biết","tta","Ngoại lệ N1: り → った"],
   [1,"走ります","はしります","走った","はしった","chạy","tta","Ngoại lệ N1: り → った"],
-  [1,"要ります","いります","要った","いった","cần","tta","Ngoại lệ N1: り → った"],
+  [1,"要ります","いります","要った","いった","cần","tta","Ngoại lệ N1: り → った (cùng đọc いった với 言った/行った)"],
   [1,"しゃべります","しゃべります","しゃべった","しゃべった","tán gẫu","tta","Ngoại lệ N1: り → った"],
   [2,"食べます","たべます","食べた","たべた","ăn","2","N2: bỏ ます + た"],
   [2,"寝ます","ねます","寝た","ねた","ngủ","2","N2: bỏ ます + た"],
   [2,"教えます","おしえます","教えた","おしえた","dạy","2","N2: bỏ ます + た"],
   [2,"見ます","みます","見た","みた","xem","2","N2 đặc biệt: bỏ ます + た"],
   [2,"起きます","おきます","起きた","おきた","thức dậy","2","N2 đặc biệt: bỏ ます + た"],
-  [2,"借ります","かります","借りた","かりた","mượn","2","N2 đặc biệt: bỏ ます + た"],
+  [2,"借ります","かります","借りた","かりた","mượn","2","N2 đặc biệt: bỏ ます + た (khác 帰る N1)"],
   [2,"浴びます","あびます","浴びた","あびた","tắm","2","N2 đặc biệt: bỏ ます + た"],
-  [2,"降ります","おります","降りた","おりた","xuống xe","2","N2 đặc biệt: bỏ ます + た"],
-  [2,"着ます","きます","着た","きた","mặc","2","N2 đặc biệt: bỏ ます + た"],
+  [2,"降ります","おります","降りた","おりた","xuống xe","2","N2 đặc biệt: bỏ ます + た (khác 降る/ふる = mưa rơi, N1)"],
+  [2,"着ます","きます","着た","きた","mặc","2","N2 đặc biệt: bỏ ます + た (khác 切る N1, 来る N3)"],
   [3,"します","します","した","した","làm","3","N3 bất quy tắc"],
   [3,"来ます","きます","来た","きた","đến","3","N3 bất quy tắc: 来ます → 来た (きた)"],
   [3,"勉強します","べんきょうします","勉強した","べんきょうした","học","3","N3: N + した"]
@@ -1293,7 +1821,7 @@ const BANK_VERB_TA = TA_50.map(([g, masu, mr, ta, tr, mean, cat, rule], i) => {
     meaning: `Nhóm ${g} · Nghĩa: ${mean}`,
     answer: ta, accept: [ta, tr],
     options: [ta, ...Array.from(wSet).filter(x => x !== ta).slice(0, 3)],
-    explain: `${rule}. (${masu} → ${ta} / ${tr})`,
+    explain: `${rule}. (<ruby>${masu}<rt>${mr}</rt></ruby> → <ruby>${ta}<rt>${tr}</rt></ruby> / ${tr})`,
     vocab: [{w:masu,f:mr,m:`${mean} (thể ます)`},{w:ta,f:tr,m:`${mean} (thể た)`}]
   };
 });
@@ -1336,7 +1864,7 @@ BANK_NOUN_NOUN.forEach((q, i) => {
 });
 
 // Động từ + Danh từ: tự đổi từ thể ます sang thể ngắn
-const VN_VI = "thời gian ăn|cái bánh sẽ ăn|người đang ăn|món không ăn|nước để uống|cà phê sẽ uống|người đang uống|người không uống|quyển sách sẽ mua|bộ quần áo sẽ mua|người đang mua hàng|tờ báo sẽ đọc|quyển sách đang đọc|lá thư sẽ viết|người đang viết|món sẽ nấu|cái bánh đang làm|bộ phim sẽ xem|chương trình tivi đang xem|nhạc sẽ nghe|người đang nghe|xe buýt sẽ đi|chuyến tàu sẽ đi|người không đi|chuyến tàu đi về|giờ về|giờ đi ngủ|căn phòng đang nằm ngủ|nơi đang sống|thị trấn đang sống|công ty đang làm việc|phòng để học|sinh viên đang học|quyển sách sẽ mượn|cái ô sẽ mượn|bức ảnh sẽ chụp|máy ảnh dùng để chụp|người bạn sẽ gặp|giờ hẹn gặp|chỗ đợi|người đang đợi|người không quen biết|chữ Hán không biết|dụng cụ sẽ dùng|từ không dùng đến|tiếng Nhật được nói|người đang nói chuyện|giáo viên đang dạy|công viên để vui chơi|đứa trẻ đang chơi".split("|");
+const VN_VI = "thời gian ăn|cái bánh sẽ ăn|người đang ăn|món không ăn|nước để uống|cà phê sẽ uống|người đang uống|người không uống|quyển sách sẽ mua|bộ quần áo sẽ mua|người đang đi mua sắm|tờ báo sẽ đọc|quyển sách đang đọc|lá thư sẽ viết|người đang viết|món sẽ nấu|cái bánh đang làm|bộ phim sẽ xem|chương trình tivi đang xem|nhạc sẽ nghe|người đang nghe|xe buýt sẽ đi|chuyến tàu sẽ đi|người không đi|chuyến tàu đi về|giờ về|giờ đi ngủ|căn phòng có người đang ngủ|nơi đang sống|thị trấn đang sống|công ty đang làm việc|phòng để học|sinh viên đang học|quyển sách sẽ mượn|cái ô sẽ mượn|bức ảnh sẽ chụp|máy ảnh dùng để chụp|người bạn sẽ gặp|giờ hẹn gặp|chỗ đợi|người đang đợi|người không quen biết|chữ Hán không biết|dụng cụ sẽ dùng|từ không dùng đến|tiếng Nhật (mà ai đó) nói|người đang nói chuyện|giáo viên đang dạy|công viên để vui chơi|đứa trẻ đang chơi".split("|");
 const STEM = {"食べる":"食べ","飲む":"飲み","買う":"買い","読む":"読み","書く":"書き","作る":"作り","見る":"見","聞く":"聞き","行く":"行き","帰る":"帰り","寝る":"寝","住む":"住み","働く":"働き","勉強する":"勉強し","借りる":"借り","撮る":"撮り","会う":"会い","待つ":"待ち","知る":"知り","使う":"使い","話す":"話し","教える":"教え","遊ぶ":"遊び"};
 BANK_VERB_NOUN.forEach((q, i) => {
   const [vw, vr, , nw, nr, , form, altW, altR] = VN_SEEDS[i];
@@ -1347,10 +1875,10 @@ BANK_VERB_NOUN.forEach((q, i) => {
   q.meaning = VN_VI[i];
   q.answer = ans; q.accept = [ans, (altR || vr) + nr];
   q.options = [ans, polite + nw, `${plain}の${nw}`, form === "る" ? `${plain}な${nw}` : vw + nw];
-  q.explain = `${polite} → ${plain}. Đặt thẳng trước ${nw}, không thêm の hay な.`;
+  q.explain = `${polite} → ${plain}. Đặt thẳng trước ${nw}, không thêm の hay な.` + (form === "ない" ? " (Nhớ chia V-ない trước khi ghép.)" : "");
 });
 // Danh từ + Danh từ: tự sắp xếp
-const NN_VI = {"日本の料理":"món ăn Nhật","日本の映画":"phim Nhật","東京の大学":"trường đại học ở Tokyo","京都のお寺":"ngôi chùa ở Kyoto","大阪の駅":"nhà ga ở Osaka","トヨタの車":"xe của hãng Toyota","アップルのスマホ":"điện thoại của hãng Apple","車のかぎ":"chìa khóa ô tô","会社の社員":"nhân viên công ty","大学の学生":"sinh viên đại học"};
+const NN_VI = {"日本の料理":"món ăn Nhật","日本の映画":"phim Nhật","東京の大学":"trường đại học ở Tokyo","京都のお寺":"ngôi chùa ở Kyoto","大阪の駅":"nhà ga ở Osaka","トヨタの車":"xe của hãng Toyota","アップルのスマホ":"điện thoại của hãng Apple","車のかぎ":"chìa khóa ô tô","銀行の社員":"nhân viên ngân hàng","ベトナムの学生":"sinh viên Việt Nam"};
 BANK_NOUN_NOUN.forEach((q, i) => {
   const [n1,,, n2] = NN_ITEMS[i];
   q.meaning = NN_VI[q.answer] || q.meaning;
@@ -1368,23 +1896,25 @@ function renderTiles(q, box) {
 }
 
 // Nghĩa tiếng Việt tự nhiên
-const AV_VI = "Sáng nào tôi cũng dậy sớm.|Chạy rất nhanh.|Viết tên thật to.|Thái rau nhỏ.|Mua cái này với giá rẻ.|Bán xe ô tô với giá cao.|Hiểu rất rõ.|Hôm qua ngủ ngon.|Ngày nào cũng ăn ngon miệng.|Thị trấn trở nên mới.|Ngôi nhà trở nên cũ.|Hôm nay trời nóng lên.|Buổi sáng trời lạnh dần.|Buổi tối trời mát dần.|Mùa xuân trời ấm lên.|Căn phòng sáng lên.|Bên ngoài tối dần.|Lúc nào cũng nói chuyện lâu.|Cắt tóc ngắn.|Gió thổi mạnh.|Lúc nào cũng về muộn.|Người đông lên.|Thời gian còn ít đi.|Mọi người chơi vui vẻ.|Giáo viên nói chuyện dịu dàng.|Đi lại nhẹ nhàng trong thư viện.|Đợi trật tự ở đây.|Học yên lặng ở nhà.|Dọn phòng sạch sẽ.|Viết chữ Hán đẹp.|Rửa tay sạch sẽ.|Chơi piano giỏi.|Hát hay.|Nói tiếng Nhật giỏi.|Nấu ăn giỏi.|Nói chuyện lịch sự với khách.|Giáo viên dạy tận tình.|Viết email cẩn thận.|Nấu món ăn một cách đơn giản.|Hiểu bài toán một cách dễ dàng.|Mẹ khỏe lại.|Bọn trẻ chơi đùa hoạt bát.|Bố làm việc khỏe khoắn.|Chỉ đường tận tình.|Cuộc sống trở nên tiện lợi.|Ca sĩ trở nên nổi tiếng.|Khu nhà ga trở nên náo nhiệt.|Dùng tiền một cách trân trọng.|Ngày nào cũng học chăm chỉ.|Dần yêu thích nước Nhật.".split("|");
+const AV_VI = "Sáng nào tôi cũng dậy sớm.|Chạy rất nhanh.|Viết tên thật to.|Thái rau nhỏ.|Mua cái này với giá rẻ.|Bán xe ô tô với giá cao.|Hiểu rõ tiếng Nhật.|Hôm qua đã ngủ ngon.|Ngày nào cũng ăn ngon miệng.|Thị trấn trở nên mới.|Ngôi nhà trở nên cũ.|Hôm nay trời nóng lên.|Buổi sáng trời lạnh dần.|Buổi tối trời mát dần.|Mùa xuân trời ấm lên.|Căn phòng sáng lên.|Bên ngoài tối dần.|Lúc nào cũng nói chuyện lâu.|Cắt tóc ngắn.|Gió thổi mạnh.|Lúc nào cũng về muộn.|Người đông lên.|Thời gian còn ít đi.|Mọi người chơi vui vẻ.|Giáo viên nói chuyện dịu dàng.|Đi lại nhẹ nhàng trong thư viện.|Đợi trật tự ở đây.|Học yên lặng ở nhà.|Dọn phòng sạch sẽ.|Viết chữ Hán đẹp.|Rửa tay sạch sẽ.|Chơi piano giỏi.|Hát hay.|Nói tiếng Nhật giỏi.|Nấu ăn giỏi.|Nói chuyện lịch sự với khách.|Giáo viên dạy tận tình.|Viết email cẩn thận.|Nấu món ăn một cách đơn giản.|Làm bài tập một cách dễ dàng.|Mẹ khỏe lại.|Bọn trẻ chơi đùa hoạt bát.|Bố làm việc khỏe khoắn.|Chỉ đường tận tình.|Cuộc sống trở nên tiện lợi.|Ca sĩ trở nên nổi tiếng.|Khu nhà ga trở nên náo nhiệt.|Dùng tiền một cách trân trọng.|Ngày nào cũng học chăm chỉ.|Dần yêu thích nước Nhật.".split("|");
 BANK_ADJ_VERB.forEach((q, i) => { q.meaning = AV_VI[i]; });
 const FIX_VI = [["quyển sách cao / đắt","quyển sách đắt"],["xe ô tô cao / đắt","chiếc ô tô đắt"],["cặp sách cao / đắt","cái cặp đắt"],["ngọn núi không cao / đắt","ngọn núi không cao"],["ngọn núi cao / đắt","ngọn núi cao"],["người tốt / đẹp","người tốt"],["trường học tốt / đẹp","trường học tốt"],["công viên tốt / đẹp","công viên đẹp"],["cửa hàng ngon","quán ăn ngon"],["quyển sách thích","quyển sách tôi thích"],["món ăn thích","món ăn tôi thích"],["công viên thích","công viên tôi thích"],["món ăn ghét","món ăn tôi ghét"],["âm nhạc không thích","loại nhạc không thích"],["âm nhạc thích","loại nhạc yêu thích"],["rau không ghét","loại rau không ghét"],["rau ghét","loại rau bị ghét"],["món ăn không kém","món ăn nấu không dở"],["món ăn kém","món ăn nấu dở"],["bạn bè","người bạn"],["người không đẹp / sạch","người không đẹp"],["người đẹp / sạch","người đẹp"],["đẹp / sạch","đẹp, sạch"]];
 BANK_ADJ_NOUN.concat(BANK_ADJ_AFF_NEG).forEach(q => FIX_VI.forEach(([a, b]) => { q.meaning = q.meaning.replace(a, b); }));
 
 const RULES = {
-  adj_noun: "Tính từ い + N: giữ い. Tính từ な + な + N.",
-  adj_verb: "Tính từ い: bỏ い + く. Tính từ な + に. Riêng いい → よく.",
-  noun_noun: "N phụ の N chính. Danh từ chính đứng sau.",
-  verb_dict: "Nhóm 1: cột い → cột う. Nhóm 2: bỏ ます + る. Nhóm 3: する, 来る.",
-  verb_noun: "Động từ thể ngắn (る, ている, ない) đứng thẳng trước danh từ, không thêm の hay な.",
-  np_detect: "Cụm danh từ = danh từ chính + toàn bộ phần mô tả nó.",
-  adj_aff_neg: "い → くない (いい → よくない). な: khẳng định thêm な, phủ định じゃない / ではない.",
-  verb_ta: "Nhóm 1: い・ち・り → った; み・び・に → んだ; き → いた; ぎ → いだ; し → した (行く → 行った). Nhóm 2: bỏ ます + た."
+  adj_noun: "Tính từ い + N: giữ nguyên い. Tính từ な + な + N (bẫy: きれい, 有名, 嫌い, 丁寧).",
+  adj_verb: "Tính từ い: bỏ い + く. Tính từ な + に. Riêng いい → よく. Đi với 〜なります / 〜します.",
+  noun_noun: "N phụ の N chính. Danh từ chính đứng sau. (の: sở hữu, nội dung, xuất xứ, vị trí, thời gian, mục đích.)",
+  verb_dict: "Nhóm 1: cột い → cột う. Nhóm 2: bỏ ます + る. Nhóm 3: する, 来る (くる).",
+  verb_noun: "Động từ thể ngắn (V-る, V-ている, V-ない, V-た) đứng thẳng trước danh từ, không thêm の / な. Chủ ngữ phụ dùng が / の.",
+  np_detect: "Tìm danh từ chính → gom phần mô tả gắn liền → lật ngược khi sang tiếng Nhật (bỏ lượng từ khi không đếm).",
+  adj_aff_neg: "い → bỏ い + くない (いい → よくない). な: khẳng định thêm な, phủ định じゃない / ではない.",
+  verb_ta: "Nhóm 1: い・ち・り→った; み・び・に→んだ; き→いた; ぎ→いだ; し→した (行く→行った). Nhóm 2: bỏ ます+た. Nhóm 3: した, 来た (きた)."
 };
+const KANJI_ALT = [["綺麗","きれい"],["美味しい","おいしい"],["良い","いい"],["お寺","おてら"],["鍵","かぎ"],["明日","あした"],["昨日","きのう"],["子供","子ども"],["所","ところ"],["分かる","わかる"],["居ます","います"],["有ります","あります"],["下さい","ください"]];
 function canon(text, q) {
   let t = text.normalize("NFKC").toLowerCase().replace(/[\s。、.,!?]/g, "");
+  KANJI_ALT.forEach(([k, h]) => { t = t.split(k).join(h); });
   q.vocab.forEach(v => { if (v.w !== v.f) t = t.split(v.w.toLowerCase()).join(v.f.toLowerCase()); });
   return t;
 }
@@ -1427,13 +1957,14 @@ let curSubMode = "mcq";
 let answered = false;
 
 function showTab(id) {
-  document.body.classList.toggle("quizzing", id === "vQuiz");
+  document.body.classList.toggle("quizzing", id === "vQuiz" || id === "vPlay");
   if (id === "vHome") refreshReview();
-  ["vHome","vQuiz","vResult","vRules","vHistory"].forEach(k => document.getElementById(k).classList.toggle("hidden", k !== id));
-  const t = id === "vRules" ? "rules" : id === "vHistory" ? "history" : "home";
-  document.querySelectorAll("nav .link-btn[data-tab]").forEach(b => b.classList.toggle("active", b.dataset.tab === t));
-  if (id === "vHistory") renderHist();
+  ["vGames","vPlay","vHome","vQuiz","vResult","vRules","vHistory"].forEach(k => document.getElementById(k).classList.toggle("hidden", k !== id));
+  const t = id === "vRules" ? "rules" : id === "vHistory" ? "history" : (id === "vHome" || id === "vQuiz" || id === "vResult") ? "home" : "games";
+  document.querySelectorAll("header nav .link-btn[data-tab]").forEach(b => b.classList.toggle("active", b.dataset.tab === t));
+  if (id === "vHistory") { renderGameProg(); renderHist(); }
   if (id === "vRules") renderVisualRules();
+  if (id === "vGames") renderGameHub();
 }
 
 // ==================== VISUAL RULES INTERACTIVE LOGIC ====================
@@ -1462,6 +1993,7 @@ const RULE_ADJS = [
 const RULE_FLIPS = [
   { label:"Tính từ な", vi:`<span class="pill n">nơi</span> <span class="pill g">không náo nhiệt</span>`, jp:`<span class="pill g">賑やかじゃない</span><span class="pill n">所</span>`, note:"な-adj phủ định: thêm じゃない / ではない trước N chính (所)" },
   { label:"Tính từ い", vi:`<span class="pill n">món ăn</span> <span class="pill">không ngon</span>`, jp:`<span class="pill">美味しくない</span><span class="pill n">料理</span>`, note:"い-adj phủ định: bỏ い → くない rồi đặt trước N chính" },
+  { label:"2 tính từ nối nhau", vi:`<span class="pill n">cái cặp</span> <span class="pill">màu đen nhỏ</span>`, jp:`<span class="pill">小さくて黒い</span><span class="pill n">カバン</span>`, note:"Không xếp chồng 2 tính từ い: đổi từ trước sang thể て (小さい → 小さくて)" },
   { label:"Động từ (V-る)", vi:`<span class="pill n">thời gian</span> <span class="pill r">ngủ</span>`, jp:`<span class="pill r">寝る</span><span class="pill n">時間</span>`, note:"Động từ thể từ điển (V-る) nối trực tiếp vào N chính" },
   { label:"Động từ (ている)", vi:`<span class="pill n">người</span> <span class="pill r">đang đứng ở kia</span>`, jp:`<span class="pill r">あそこに立っている</span><span class="pill n">人</span>`, note:"〜ています → 〜ている rồi đặt trực tiếp trước N chính" },
   { label:"Động từ (V-ない)", vi:`<span class="pill n">người</span> <span class="pill r">không biết chữ Hán</span>`, jp:`<span class="pill r">漢字を知らない</span><span class="pill n">人</span>`, note:"V-ない đặt trực tiếp trước N chính, không thêm の / な" },
@@ -1476,8 +2008,10 @@ const TEIRU_ROWS = [
   ["働いています","はたらいています","働いている","はたらいている","đang làm việc"],
   ["寝ています","ねています","寝ている","ねている","đang ngủ"],
   ["待っています","まっています","待っている","まっている","đang đợi"],
-  ["話しています","はなしています","話している","はなしている","đang nói chuyện"],
-  ["知っています","しっています","知っている","しっている","đang biết"]
+  ["話しています","はなしています","話している","はなしている","đang nói"],
+  ["知っています","しっています","知っている","しっている","biết rồi"],
+  ["持っています","もっています","持っている","もっている","đang có / mang"],
+  ["結婚しています","けっこんしています","結婚している","けっこんしている","đã kết hôn"]
 ];
 const TRAP_VERBS = new Set(["帰ります","入ります","切ります","知ります","走ります","要ります","しゃべります","行きます"]);
 let rulesBound = false;
@@ -1523,14 +2057,15 @@ function renderVerbRuleTable(filter = "all") {
     const dr = vMatch ? vMatch[4] : mr;
     const isTrap = TRAP_VERBS.has(masu);
     const stem = masu.replace("ます","");
+    const mrStem = mr.replace("ます","");
     const masuHtml = g === 1
-      ? `${stem.slice(0,-1)}<span class="k-old">${stem.slice(-1)}</span>ます`
-      : `${stem}<span class="k-old">ます</span>`;
+      ? `<ruby>${stem.slice(0,-1)}<span class="k-old">${stem.slice(-1)}</span>ます<rt>${mrStem.slice(0,-1)}${mrStem.slice(-1)}ます</rt></ruby>`
+      : `<ruby>${stem}<span class="k-old">ます</span><rt>${mrStem}ます</rt></ruby>`;
     const dictHtml = g === 1
-      ? `${dict.slice(0,-1)}<span class="k-new">${dict.slice(-1)}</span>`
-      : `<span class="k-new">${dict}</span>`;
+      ? `<ruby>${dict.slice(0,-1)}<span class="k-new">${dict.slice(-1)}</span><rt>${dr}</rt></ruby>`
+      : `<ruby><span class="k-new">${dict}</span><rt>${dr}</rt></ruby>`;
     const suffix = ta.endsWith("った") ? "った" : ta.endsWith("んだ") ? "んだ" : ta.endsWith("いた") ? "いた" : ta.endsWith("いだ") ? "いだ" : ta.endsWith("した") ? "した" : "た";
-    const taHtml = `${ta.slice(0, -suffix.length)}<span class="k-new">${suffix}</span>`;
+    const taHtml = `<ruby>${ta.slice(0, -suffix.length)}<span class="k-new">${suffix}</span><rt>${tr}</rt></ruby>`;
     return `
       <tr>
         <td><span class="pill ${isTrap?"r":g===2?"g":g===3?"n":""}">${isTrap?"N1*":"N"+g}</span></td>
@@ -1543,9 +2078,28 @@ function renderVerbRuleTable(filter = "all") {
   }).join("");
 }
 
+function setRuleStep(step) {
+  const st = String(step);
+  document.querySelectorAll("#lrNav .lr-tab").forEach(b => b.classList.toggle("active", b.dataset.step === st));
+  document.querySelectorAll("[data-lr-panel]").forEach(p => p.classList.toggle("hidden", p.dataset.lrPanel !== st));
+  window.scrollTo(0, 0);
+}
+
 function renderVisualRules() {
   if (!rulesBound) {
     rulesBound = true;
+    document.getElementById("lrNav").addEventListener("click", e => {
+      const b = e.target.closest(".lr-tab"); if (!b) return;
+      setRuleStep(b.dataset.step);
+    });
+    document.querySelectorAll("[data-go-step]").forEach(b => b.addEventListener("click", () => setRuleStep(b.dataset.goStep)));
+    document.querySelectorAll("[data-play-g]").forEach(b => b.addEventListener("click", () => startGame(b.dataset.playG, b.dataset.playL)));
+    document.getElementById("lrGoQuiz").addEventListener("click", () => showTab("vHome"));
+    document.querySelectorAll("[data-lr-form]").forEach(b => b.addEventListener("click", () => {
+      const f = b.dataset.lrForm;
+      document.querySelectorAll("[data-lr-form]").forEach(x => x.classList.toggle("active", x === b));
+      document.querySelectorAll("[data-lr-fpanel]").forEach(p => p.classList.toggle("hidden", p.dataset.lrFpanel !== f));
+    }));
     document.getElementById("adjFilterBar").addEventListener("click", e => {
       const b = e.target.closest(".chip"); if (!b) return;
       document.querySelectorAll("#adjFilterBar .chip").forEach(x => x.classList.toggle("active", x === b));
@@ -1591,6 +2145,20 @@ function start(topic, mode, count, customDeck = null) {
   renderQ();
 }
 
+function renderVocabHints(q, showAll) {
+  let list = q.vocab;
+  if (!showAll) {
+    if (q.topic === "verb_dict" || q.topic === "verb_ta") list = q.vocab.slice(0, 1);
+    else if (q.topic === "verb_noun" || q.topic === "np_detect") list = q.vocab.slice(1);
+  }
+  const el = document.getElementById("vocabBox");
+  el.classList.toggle("hidden", !list.length);
+  if (!list.length) return;
+  el.innerHTML = `<div class="vocab-head">${showAll ? "Từ vựng" : "Gợi ý từ vựng"}</div>` + list.map(v =>
+    `<span><b>${v.w}</b> <span class="vf">(${v.f})</span> — ${v.m}</span>`
+  ).join("");
+}
+
 function renderQ() {
   answered = false;
   const q = session.deck[session.i];
@@ -1598,13 +2166,14 @@ function renderQ() {
   const badC = session.log.length - okC;
   document.getElementById("qInfo").textContent = `${NAMES[q.topic]} · Câu ${session.i + 1}/${session.deck.length}${q.re ? " (làm lại câu sai)" : ""}`;
   document.getElementById("qBar").style.width = (session.i / session.deck.length * 100) + "%";
-  document.getElementById("qRuleText").innerHTML = lessonHTML(q.topic);
-  document.getElementById("qRule").open = false;
+  document.getElementById("qRuleText").innerHTML = lessonHTML(q.topic) + `<button type="button" class="btn" id="closeRuleBtn" style="width:100%;margin-top:8px;">Đã nắm rõ → Làm câu ${session.i + 1}</button>`;
+  document.getElementById("closeRuleBtn").addEventListener("click", () => { document.getElementById("qRule").open = false; });
+  document.getElementById("qRule").open = (session.i === 0 && session.topic !== "review" && !q.re);
   document.getElementById("qOk").textContent = okC;
   document.getElementById("qBad").textContent = badC;
   document.getElementById("qPrompt").textContent = q.prompt;
   document.getElementById("qSentence").innerHTML = q.sentence.replace("___", `<span class="blank">？</span>`);
-  document.getElementById("qMeaning").textContent = "Nghĩa: " + q.meaning;
+  document.getElementById("qMeaning").textContent = q.meaning.includes("Nghĩa:") ? q.meaning : "Nghĩa: " + q.meaning;
 
   curSubMode = q.topic === "np_detect" ? "mcq" : session.mode === "both" ? (session.i % 2 === 0 ? "mcq" : "type") : session.mode;
   const mcqW = document.getElementById("mcqWrap");
@@ -1622,17 +2191,13 @@ function renderQ() {
     const inp = document.getElementById("typeInput");
     inp.value = "";
     inp.disabled = false;
-    inp.focus();
+    if (session.i > 0) inp.focus();
   }
 
-  document.getElementById("typeHint").textContent = q.topic === "np_detect"
-    ? "Gõ chính xác cụm danh từ tiếng Việt trong câu. Nhấn Enter để kiểm tra / qua câu tiếp."
-    : q.topic === "adj_aff_neg"
-      ? "Chấp nhận cả Kanji và Hiragana (な-adj phủ định chấp nhận cả じゃない và ではない). Nhấn Enter."
-      : "Có thể nhập Hiragana hoặc Kanji. Nhấn Enter để kiểm tra / qua câu tiếp.";
-  document.getElementById("vocabBox").innerHTML = "Từ vựng: " + q.vocab.map(v =>
-    `<span><b>${v.w}</b> <span class="vf">(${v.f})</span> — ${v.m}</span>`
-  ).join("");
+  document.getElementById("typeHint").textContent = q.topic === "adj_aff_neg"
+    ? "Chấp nhận Kanji / Hiragana (な-adj: cả じゃない và ではない)."
+    : "Nhập Hiragana hoặc Kanji rồi nhấn Kiểm tra / Enter.";
+  renderVocabHints(q, false);
   document.getElementById("fbBox").className = "fb";
   window.scrollTo(0, 0);
 }
@@ -1666,9 +2231,10 @@ function check(val, clickedBtn = null) {
   document.getElementById("qBad").textContent = session.log.length - okC;
 
   const fb = document.getElementById("fbBox");
+  renderVocabHints(q, true);
   fb.className = "fb show " + (ok ? "ok" : "bad");
   document.getElementById("fbTitle").textContent = ok ? "✓ Đúng" : `✗ Chưa đúng. Bạn trả lời: ${v}. Đáp án: ${q.answer}`;
-  document.getElementById("fbDesc").textContent = q.explain;
+  document.getElementById("fbDesc").innerHTML = q.explain;
   document.getElementById("nextBtn").textContent = session.i + 1 >= session.deck.length ? "Xem điểm" : "Câu tiếp theo";
   document.querySelectorAll("#tileClear, #tileOk").forEach(b => b.classList.add("hidden"));
 }
@@ -1734,9 +2300,10 @@ function renderHist() {
 }
 
 // ==================== EVENTS ====================
-document.getElementById("homeLogo").addEventListener("click", () => showTab("vHome"));
-document.querySelectorAll("nav .link-btn[data-tab]").forEach(b => b.addEventListener("click", () => {
-  showTab(b.dataset.tab === "rules" ? "vRules" : b.dataset.tab === "history" ? "vHistory" : "vHome");
+document.getElementById("homeLogo").addEventListener("click", () => showTab("vRules"));
+document.querySelectorAll("header nav .link-btn[data-tab]").forEach(b => b.addEventListener("click", () => {
+  const t = b.dataset.tab;
+  showTab(t === "games" ? "vGames" : t === "rules" ? "vRules" : t === "history" ? "vHistory" : "vHome");
 }));
 document.getElementById("furiToggle").addEventListener("click", e => {
   document.body.classList.toggle("no-furi");
@@ -1773,11 +2340,11 @@ document.addEventListener("keydown", e => {
 });
 
 
-const READ = {"新聞": ["新聞", "しんぶん"], "新": ["新", "あたら"], "古": ["古", "ふる"], "大学": ["大学", "だいがく"], "大阪": ["大阪", "おおさか"], "大切": ["大切", "たいせつ"], "大変": ["大変", "たいへん"], "大": ["大", "おお"], "小": ["小", "ちい"], "高": ["高", "たか"], "安全": ["安全", "あんぜん"], "安": ["安", "やす"], "暑": ["暑", "あつ"], "寒": ["寒", "さむ"], "静": ["静", "しず"], "賑": ["賑", "にぎ"], "有名": ["有名", "ゆうめい"], "便利": ["便利", "べんり"], "不便": ["不便", "ふべん"], "親切": ["親切", "しんせつ"], "元気": ["元気", "げんき"], "好": ["好", "す"], "嫌": ["嫌", "きら"], "簡単": ["簡単", "かんたん"], "日本語": ["日本語", "にほんご"], "日本人": ["日本人", "にほんじん"], "日本": ["日本", "にほん"], "本": ["本", "ほん"], "部屋": ["部屋", "へや"], "町": ["町", "まち"], "料理": ["料理", "りょうり"], "人": ["人", "ひと"], "店": ["店", "みせ"], "車": ["車", "くるま"], "学校": ["学校", "がっこう"], "公園": ["公園", "こうえん"], "早": ["早", "はや"], "起": ["起", "お"], "毎朝": ["毎朝", "まいあさ"], "毎日": ["毎日", "まいにち"], "速": ["速", "はや"], "走": ["走", "はし"], "書": ["書", "か"], "名前": ["名前", "なまえ"], "切": ["切", "き"], "野菜": ["野菜", "やさい"], "買": ["買", "か"], "売": ["売", "う"], "寝": ["寝", "ね"], "食": ["食", "た"], "家": ["家", "いえ"], "今日": ["今日", "きょう"], "今週": ["今週", "こんしゅう"], "朝": ["朝", "あさ"], "涼": ["涼", "すず"], "夜": ["夜", "よる"], "暖": ["暖", "あたた"], "春": ["春", "はる"], "明": ["明", "あか"], "暗": ["暗", "くら"], "外": ["外", "そと"], "長": ["長", "なが"], "話": ["話", "はな"], "短": ["短", "みじか"], "髪": ["髪", "かみ"], "強": ["強", "つよ"], "吹": ["吹", "ふ"], "風": ["風", "かぜ"], "遅": ["遅", "おそ"], "帰": ["帰", "かえ"], "多": ["多", "おお"], "少": ["少", "すこ"], "少な": ["少", "すく"], "時間": ["時間", "じかん"], "時計": ["時計", "とけい"], "楽": ["楽", "たの"], "遊": ["遊", "あそ"], "優": ["優", "やさ"], "先生": ["先生", "せんせい"], "歩": ["歩", "ある"], "図書館": ["図書館", "としょかん"], "待": ["待", "ま"], "勉強": ["勉強", "べんきょう"], "掃除": ["掃除", "そうじ"], "漢字": ["漢字", "かんじ"], "洗": ["洗", "あら"], "手紙": ["手紙", "てがみ"], "手": ["手", "て"], "上手": ["上手", "じょうず"], "下手": ["下手", "へた"], "弾": ["弾", "ひ"], "歌手": ["歌手", "かしゅ"], "歌": ["歌", "うた"], "作": ["作", "つく"], "丁寧": ["丁寧", "ていねい"], "客様": ["客様", "きゃくさま"], "教": ["教", "おし"], "問題": ["問題", "もんだい"], "母さん": ["母", "かあ"], "父さん": ["父", "とう"], "兄さん": ["兄", "にい"], "姉さん": ["姉", "ねえ"], "母": ["母", "はは"], "父": ["父", "ちち"], "兄": ["兄", "あに"], "姉": ["姉", "あね"], "子": ["子", "こ"], "働": ["働", "はたら"], "道具": ["道具", "どうぐ"], "道": ["道", "みち"], "生活": ["生活", "せいかつ"], "駅": ["駅", "えき"], "使": ["使", "つか"], "金": ["金", "かね"], "真面目": ["真面目", "まじめ"], "私": ["私", "わたし"], "田中": ["田中", "たなか"], "自転車": ["自転車", "じてんしゃ"], "友達": ["友達", "ともだち"], "電話番号": ["電話番号", "でんわばんごう"], "英語": ["英語", "えいご"], "辞書": ["辞書", "じしょ"], "語": ["語", "ご"], "映画": ["映画", "えいが"], "東京": ["東京", "とうきょう"], "京都": ["京都", "きょうと"], "寺": ["寺", "てら"], "前": ["前", "まえ"], "後ろ": ["後", "うし"], "後": ["後", "あと"], "机": ["机", "つくえ"], "上": ["上", "うえ"], "下": ["下", "した"], "箱": ["箱", "はこ"], "中": ["中", "なか"], "銀行": ["銀行", "ぎんこう"], "隣": ["隣", "となり"], "近": ["近", "ちか"], "天気": ["天気", "てんき"], "予定": ["予定", "よてい"], "来週": ["来週", "らいしゅう"], "会議": ["会議", "かいぎ"], "去年": ["去年", "きょねん"], "写真": ["写真", "しゃしん"], "昼": ["昼", "ひる"], "飯": ["飯", "はん"], "電車": ["電車", "でんしゃ"], "誕生日": ["誕生日", "たんじょうび"], "夏": ["夏", "なつ"], "休": ["休", "やす"], "会社員": ["会社員", "かいしゃいん"], "会社": ["会社", "かいしゃ"], "社員": ["社員", "しゃいん"], "学生": ["学生", "がくせい"], "練習": ["練習", "れんしゅう"], "旅行": ["旅行", "りょこう"], "健康": ["健康", "けんこう"], "会": ["会", "あ"], "言葉": ["言葉", "ことば"], "言": ["言", "い"], "習": ["習", "なら"], "持": ["持", "も"], "立": ["立", "た"], "乗": ["乗", "の"], "撮": ["撮", "と"], "降り": ["降", "お"], "降": ["降", "ふ"], "飲": ["飲", "の"], "読": ["読", "よ"], "住": ["住", "す"], "呼": ["呼", "よ"], "死": ["死", "し"], "聞": ["聞", "き"], "行": ["行", "い"], "泳": ["泳", "およ"], "脱": ["脱", "ぬ"], "出": ["出", "で"], "入": ["入", "はい"], "知": ["知", "し"], "要": ["要", "い"], "見": ["見", "み"], "借": ["借", "か"], "浴び": ["浴", "あ"], "着": ["着", "き"], "来る": ["来", "く"], "来な": ["来", "こ"], "来": ["来", "き"], "水": ["水", "みず"], "服": ["服", "ふく"], "音楽": ["音楽", "おんがく"], "所": ["所", "ところ"], "傘": ["傘", "かさ"], "場所": ["場所", "ばしょ"], "花": ["花", "はな"], "広": ["広", "ひろ"], "辛": ["辛", "から"], "難": ["難", "むずか"], "宿題": ["宿題", "しゅくだい"], "黒": ["黒", "くろ"], "熱": ["熱", "あつ"], "茶": ["茶", "ちゃ"], "靴": ["靴", "くつ"], "暇": ["暇", "ひま"], "空港": ["空港", "くうこう"], "猫": ["猫", "ねこ"], "飼": ["飼", "か"], "彼": ["彼", "かれ"], "砂糖": ["砂糖", "さとう"], "日": ["日", "ひ"], "仕事": ["仕事", "しごと"], "丈夫": ["丈夫", "じょうぶ"], "危険": ["危険", "きけん"], "自由": ["自由", "じゆう"], "特別": ["特別", "とくべつ"], "必要": ["必要", "ひつよう"], "荷物": ["荷物", "にもつ"], "物": ["物", "もの"], "国": ["国", "くに"], "美味": ["美味", "おい"], "冷": ["冷", "つめ"], "山": ["山", "やま"], "悪": ["悪", "わる"], "易": ["易", "やさ"], "忙": ["忙", "いそが"], "週": ["週", "しゅう"], "面白": ["面白", "おもしろ"], "狭": ["狭", "せま"], "重": ["重", "おも"], "軽": ["軽", "かる"], "綺麗": ["綺麗", "きれい"], "得意": ["得意", "とくい"]};
+const READ = {"新聞": ["新聞", "しんぶん"], "新": ["新", "あたら"], "古": ["古", "ふる"], "大学": ["大学", "だいがく"], "大阪": ["大阪", "おおさか"], "大切": ["大切", "たいせつ"], "大変": ["大変", "たいへん"], "大": ["大", "おお"], "小": ["小", "ちい"], "高": ["高", "たか"], "安全": ["安全", "あんぜん"], "安": ["安", "やす"], "暑": ["暑", "あつ"], "寒": ["寒", "さむ"], "静": ["静", "しず"], "賑": ["賑", "にぎ"], "有名": ["有名", "ゆうめい"], "便利": ["便利", "べんり"], "不便": ["不便", "ふべん"], "親切": ["親切", "しんせつ"], "元気": ["元気", "げんき"], "好": ["好", "す"], "嫌": ["嫌", "きら"], "簡単": ["簡単", "かんたん"], "日本語": ["日本語", "にほんご"], "日本人": ["日本人", "にほんじん"], "日本": ["日本", "にほん"], "本": ["本", "ほん"], "部屋": ["部屋", "へや"], "町": ["町", "まち"], "料理": ["料理", "りょうり"], "人": ["人", "ひと"], "店": ["店", "みせ"], "車": ["車", "くるま"], "学校": ["学校", "がっこう"], "公園": ["公園", "こうえん"], "早": ["早", "はや"], "起": ["起", "お"], "毎朝": ["毎朝", "まいあさ"], "毎日": ["毎日", "まいにち"], "速": ["速", "はや"], "走": ["走", "はし"], "書": ["書", "か"], "名前": ["名前", "なまえ"], "切": ["切", "き"], "野菜": ["野菜", "やさい"], "買": ["買", "か"], "売": ["売", "う"], "寝": ["寝", "ね"], "食": ["食", "た"], "家": ["家", "いえ"], "今日": ["今日", "きょう"], "今週": ["今週", "こんしゅう"], "明日": ["明日", "あした"], "昨日": ["昨日", "きのう"], "今月": ["今月", "こんげつ"], "今年": ["今年", "ことし"], "今朝": ["今朝", "けさ"], "毎晩": ["毎晩", "まいばん"], "毎年": ["毎年", "まいとし"], "朝": ["朝", "あさ"], "涼": ["涼", "すず"], "夜": ["夜", "よる"], "暖": ["暖", "あたた"], "春": ["春", "はる"], "冬": ["冬", "ふゆ"], "明": ["明", "あか"], "暗": ["暗", "くら"], "外": ["外", "そと"], "長": ["長", "なが"], "話": ["話", "はな"], "短": ["短", "みじか"], "髪": ["髪", "かみ"], "強": ["強", "つよ"], "吹": ["吹", "ふ"], "風": ["風", "かぜ"], "遅": ["遅", "おそ"], "帰": ["帰", "かえ"], "多": ["多", "おお"], "少": ["少", "すこ"], "少な": ["少", "すく"], "時間": ["時間", "じかん"], "時計": ["時計", "とけい"], "楽": ["楽", "たの"], "遊": ["遊", "あそ"], "優": ["優", "やさ"], "先生": ["先生", "せんせい"], "歩": ["歩", "ある"], "図書館": ["図書館", "としょかん"], "待": ["待", "ま"], "勉強": ["勉強", "べんきょう"], "掃除": ["掃除", "そうじ"], "漢字": ["漢字", "かんじ"], "洗": ["洗", "あら"], "手紙": ["手紙", "てがみ"], "手": ["手", "て"], "上手": ["上手", "じょうず"], "下手": ["下手", "へた"], "弾": ["弾", "ひ"], "歌手": ["歌手", "かしゅ"], "歌": ["歌", "うた"], "作": ["作", "つく"], "丁寧": ["丁寧", "ていねい"], "失礼": ["失礼", "しつれい"], "客様": ["客様", "きゃくさま"], "教": ["教", "おし"], "問題": ["問題", "もんだい"], "母さん": ["母", "かあ"], "父さん": ["父", "とう"], "兄さん": ["兄", "にい"], "姉さん": ["姉", "ねえ"], "母": ["母", "はは"], "父": ["父", "ちち"], "兄": ["兄", "あに"], "姉": ["姉", "あね"], "子": ["子", "こ"], "働": ["働", "はたら"], "道具": ["道具", "どうぐ"], "道": ["道", "みち"], "生活": ["生活", "せいかつ"], "駅": ["駅", "えき"], "使": ["使", "つか"], "金": ["金", "かね"], "真面目": ["真面目", "まじめ"], "私": ["私", "わたし"], "田中": ["田中", "たなか"], "自転車": ["自転車", "じてんしゃ"], "友達": ["友達", "ともだち"], "電話番号": ["電話番号", "でんわばんごう"], "英語": ["英語", "えいご"], "辞書": ["辞書", "じしょ"], "語": ["語", "ご"], "映画": ["映画", "えいが"], "東京": ["東京", "とうきょう"], "京都": ["京都", "きょうと"], "寺": ["寺", "てら"], "前": ["前", "まえ"], "後ろ": ["後", "うし"], "後": ["後", "あと"], "机": ["机", "つくえ"], "上": ["上", "うえ"], "下": ["下", "した"], "箱": ["箱", "はこ"], "中": ["中", "なか"], "銀行": ["銀行", "ぎんこう"], "隣": ["隣", "となり"], "近": ["近", "ちか"], "天気": ["天気", "てんき"], "予定": ["予定", "よてい"], "来週": ["来週", "らいしゅう"], "会議": ["会議", "かいぎ"], "去年": ["去年", "きょねん"], "写真": ["写真", "しゃしん"], "昼": ["昼", "ひる"], "飯": ["飯", "はん"], "電車": ["電車", "でんしゃ"], "誕生日": ["誕生日", "たんじょうび"], "夏休み": ["夏休み", "なつやすみ"], "夏": ["夏", "なつ"], "休": ["休", "やす"], "会社員": ["会社員", "かいしゃいん"], "会社": ["会社", "かいしゃ"], "社員": ["社員", "しゃいん"], "学生": ["学生", "がくせい"], "練習": ["練習", "れんしゅう"], "旅行": ["旅行", "りょこう"], "健康": ["健康", "けんこう"], "買い物": ["買い物", "かいもの"], "結婚": ["結婚", "けっこん"], "会": ["会", "あ"], "言葉": ["言葉", "ことば"], "言": ["言", "い"], "習": ["習", "なら"], "持": ["持", "も"], "立": ["立", "た"], "乗": ["乗", "の"], "撮": ["撮", "と"], "降り": ["降", "お"], "降": ["降", "ふ"], "雨": ["雨", "あめ"], "飲": ["飲", "の"], "読": ["読", "よ"], "住": ["住", "す"], "呼": ["呼", "よ"], "死": ["死", "し"], "聞": ["聞", "き"], "行": ["行", "い"], "泳": ["泳", "およ"], "脱": ["脱", "ぬ"], "出し": ["出", "だ"], "出す": ["出", "だ"], "出": ["出", "で"], "入": ["入", "はい"], "知": ["知", "し"], "要": ["要", "い"], "見": ["見", "み"], "借": ["借", "か"], "浴び": ["浴", "あ"], "着": ["着", "き"], "来る": ["来", "く"], "来な": ["来", "こ"], "来": ["来", "き"], "置": ["置", "お"], "足り": ["足", "た"], "閉じ": ["閉", "と"], "感じ": ["感", "かん"], "信じ": ["信", "しん"], "水": ["水", "みず"], "服": ["服", "ふく"], "音": ["音", "おと"], "音楽": ["音楽", "おんがく"], "所": ["所", "ところ"], "傘": ["傘", "かさ"], "場所": ["場所", "ばしょ"], "花": ["花", "はな"], "広": ["広", "ひろ"], "辛": ["辛", "から"], "難": ["難", "むずか"], "宿題": ["宿題", "しゅくだい"], "黒": ["黒", "くろ"], "熱": ["熱", "あつ"], "茶": ["茶", "ちゃ"], "靴": ["靴", "くつ"], "暇": ["暇", "ひま"], "空港": ["空港", "くうこう"], "猫": ["猫", "ねこ"], "飼": ["飼", "か"], "彼": ["彼", "かれ"], "砂糖": ["砂糖", "さとう"], "一冊": ["一冊", "いっさつ"], "日": ["日", "ひ"], "仕事": ["仕事", "しごと"], "丈夫": ["丈夫", "じょうぶ"], "危険": ["危険", "きけん"], "自由": ["自由", "じゆう"], "特別": ["特別", "とくべつ"], "必要": ["必要", "ひつよう"], "荷物": ["荷物", "にもつ"], "物": ["物", "もの"], "国": ["国", "くに"], "美味": ["美味", "おい"], "冷": ["冷", "つめ"], "山": ["山", "やま"], "悪": ["悪", "わる"], "易": ["易", "やさ"], "忙": ["忙", "いそが"], "週": ["週", "しゅう"], "面白": ["面白", "おもしろ"], "狭": ["狭", "せま"], "重": ["重", "おも"], "軽": ["軽", "かる"], "綺麗": ["綺麗", "きれい"], "得意": ["得意", "とくい"]};
 const KEYS = Object.keys(READ).sort((a, b) => b.length - a.length);
 function addRuby(root) {
   const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), list = [];
-  while (w.nextNode()) { const n = w.currentNode; if (/[一-龯々]/.test(n.data) && !n.parentElement.closest("ruby,.vocab,option,script,style,textarea")) list.push(n); }
+  while (w.nextNode()) { const n = w.currentNode; if (/[一-龯々]/.test(n.data) && !n.parentElement.closest("ruby,.vocab,.ex-hint,#vGames,#vPlay,option,script,style,textarea")) list.push(n); }
   list.forEach(n => {
     const t = n.data, box = document.createElement("span");
     for (let i = 0; i < t.length;) {
@@ -1789,23 +2356,138 @@ function addRuby(root) {
     n.replaceWith(box);
   });
 }
-// [công thức, ví dụ [Nhật, Việt], lỗi hay gặp]
+// [công thức dạng ô+mũi tên, 8 ví dụ dễ: [đầu vào, kết quả, ghi chú ngắn, [[từ, đọc, nghĩa]]], cảnh báo 1 dòng]
 const LESSONS = {
-  noun_noun: ["N1 <b>の</b> N2", [["私の本","sách của tôi"],["日本語の先生","giáo viên tiếng Nhật"],["机の上","trên bàn"]], "Danh từ chính đứng SAU."],
-  adj_noun: ["い + N ｜ な + <b>な</b> + N", [["新しい本","quyển sách mới"],["静かな町","thị trấn yên tĩnh"],["きれいな花","bông hoa đẹp"]], "きれい, 有名 là tính từ な."],
-  adj_aff_neg: ["い → <b>くない</b> ｜ な → <b>じゃない</b>", [["高くない","không đắt"],["よくない","không tốt"],["静かじゃない","không yên tĩnh"]], "いい đổi thành よくない."],
-  np_detect: ["[phần mô tả] + <b>danh từ chính</b>", [["新しい本","quyển sách mới"],["私の車","xe của tôi"]], "Tiếng Nhật: phần mô tả đứng trước."],
-  adj_verb: ["い → <b>く</b> ｜ な → <b>に</b> + động từ", [["早く起きます","dậy sớm"],["上手になります","trở nên giỏi"]], "いい đổi thành よく."],
-  verb_dict: ["ます → thể từ điển", [["書きます → 書く","nhóm 1: い → う"],["食べます → 食べる","nhóm 2: thêm る"],["します → する","nhóm 3: học thuộc"]], "帰ります là nhóm 1: 帰る."],
-  verb_ta: ["Giống thể て, đổi て → <b>た</b>", [["書いて → 書いた","đã viết"],["読んで → 読んだ","đã đọc"],["食べて → 食べた","đã ăn"]], "行きます → 行った."],
-  verb_noun: ["Động từ thể ngắn + N", [["読む本","sách sẽ đọc"],["寝ている人","người đang ngủ"]], "Không thêm の hay な."]
+  adj_noun: [
+    `<span class="b-step acc">い</span><span class="b-arr">→</span><span class="b-step ok">+ N</span><span class="b-step acc">な</span><span class="b-arr">→</span><span class="b-step ok">+ な + N</span>`,
+    [
+      ["新しい ＋ 本", "新しい本", "giữ nguyên い", [["新しい","あたらしい","mới"],["本","ほん","sách"]]],
+      ["高い ＋ 車", "高い車", "giữ nguyên い", [["高い","たかい","đắt"],["車","くるま","ô tô"]]],
+      ["おいしい ＋ 料理", "おいしい料理", "giữ nguyên い", [["おいしい","おいしい","ngon"],["料理","りょうり","món ăn"]]],
+      ["いい ＋ 人", "いい人", "giữ nguyên いい", [["いい","いい","tốt"],["人","ひと","người"]]],
+      ["静か ＋ 町", "静かな町", "thêm な", [["静か","しずか","yên tĩnh"],["町","まち","thị trấn"]]],
+      ["きれい ＋ 花", "きれいな花", "bẫy: な-adj", [["きれい","きれい","đẹp"],["花","はな","hoa"]]],
+      ["有名 ＋ 店", "有名な店", "bẫy: な-adj", [["有名","ゆうめい","nổi tiếng"],["店","みせ","cửa hàng"]]],
+      ["好き ＋ 音楽", "好きな音楽", "thêm な", [["好き","すき","thích"],["音楽","おんがく","âm nhạc"]]]
+    ],
+    "きれい · 有名 · 嫌い · 丁寧 đều là tính từ な dù kết thúc bằng い."
+  ],
+  adj_verb: [
+    `<span class="b-step acc">い</span><span class="b-arr">→</span><span class="b-step ok">く + V</span><span class="b-step acc">な</span><span class="b-arr">→</span><span class="b-step ok">に + V</span>`,
+    [
+      ["早い ＋ 起きます", "早く起きます", "bỏ い → く", [["早い","はやい","sớm"],["起きます","おきます","dậy"]]],
+      ["速い ＋ 走ります", "速く走ります", "bỏ い → く", [["速い","はやい","nhanh"],["走ります","はしります","chạy"]]],
+      ["大きい ＋ 書きます", "大きく書きます", "bỏ い → く", [["大きい","おおきい","to"],["書きます","かきます","viết"]]],
+      ["寒い ＋ なります", "寒くなります", "bỏ い → く", [["寒い","さむい","lạnh"],["なります","なります","trở nên"]]],
+      ["いい ＋ わかります", "よくわかります", "bẫy: いい → よく", [["いい","いい","tốt/rõ"],["わかります","わかります","hiểu"]]],
+      ["静か ＋ 歩きます", "静かに歩きます", "thêm に", [["静か","しずか","yên tĩnh"],["歩きます","あるきます","đi bộ"]]],
+      ["きれい ＋ 掃除します", "きれいに掃除します", "bẫy な → に", [["きれい","きれい","sạch đẹp"],["掃除します","そうじします","dọn dẹp"]]],
+      ["元気 ＋ なります", "元気になります", "thêm に", [["元気","げんき","khỏe"],["なります","なります","trở nên"]]]
+    ],
+    "Bỏ い rồi mới thêm く. Riêng いい → よく. (早い = sớm ≠ 速い = nhanh.)"
+  ],
+  noun_noun: [
+    `<span class="b-step in">N phụ</span><span class="b-arr">→</span><span class="b-step acc">の</span><span class="b-arr">→</span><span class="b-step ok">N chính</span>`,
+    [
+      ["私 ＋ 本", "私の本", "sách của tôi", [["私","わたし","tôi"],["本","ほん","sách"]]],
+      ["先生 ＋ 時計", "先生の時計", "đồng hồ của GV", [["先生","せんせい","giáo viên"],["時計","とけい","đồng hồ"]]],
+      ["日本語 ＋ 先生", "日本語の先生", "GV tiếng Nhật", [["日本語","にほんご","tiếng Nhật"],["先生","せんせい","giáo viên"]]],
+      ["日本 ＋ 料理", "日本の料理", "món ăn Nhật", [["日本","にほん","Nhật Bản"],["料理","りょうり","món ăn"]]],
+      ["駅 ＋ 前", "駅の前", "trước nhà ga", [["駅","えき","nhà ga"],["前","まえ","phía trước"]]],
+      ["机 ＋ 上", "机の上", "trên bàn", [["机","つくえ","bàn"],["上","うえ","bên trên"]]],
+      ["きのう ＋ 新聞", "きのうの新聞", "báo hôm qua", [["きのう","きのう","hôm qua"],["新聞","しんぶん","báo"]]],
+      ["車 ＋ かぎ", "車のかぎ", "chìa khóa ô tô", [["車","くるま","ô tô"],["かぎ","かぎ","chìa khóa"]]]
+    ],
+    "Danh từ chính luôn đứng SAU chữ の."
+  ],
+  verb_dict: [
+    `<span class="b-step acc">N1: い→う</span><span class="b-step ok">N2: bỏ ます+る</span><span class="b-step in">N3: する / <ruby>来<rt>く</rt></ruby>る</span>`,
+    [
+      ["<ruby>買います<rt>かいます</rt></ruby>", "買う", "N1: い → う", [["買います","かいます","mua"]]],
+      ["<ruby>待ちます<rt>まちます</rt></ruby>", "待つ", "N1: ち → つ", [["待ちます","まちます","đợi"]]],
+      ["<ruby>飲みます<rt>のみます</rt></ruby>", "飲む", "N1: み → む", [["飲みます","のみます","uống"]]],
+      ["<ruby>書きます<rt>かきます</rt></ruby>", "書く", "N1: き → く", [["書きます","かきます","viết"]]],
+      ["<ruby>話します<rt>はなします</rt></ruby>", "話す", "N1: し → す", [["話します","はなします","nói chuyện"]]],
+      ["<ruby>帰ります<rt>かえります</rt></ruby>", "帰る", "N1*: り → る", [["帰ります","かえります","về"]]],
+      ["<ruby>食べます<rt>たべます</rt></ruby>", "食べる", "N2: bỏ ます + る", [["食べます","たべます","ăn"]]],
+      ["<ruby>来ます<rt>きます</rt></ruby>", "<ruby>来<rt>く</rt></ruby>る", "N3: học thuộc", [["来ます","きます","đến"]]]
+    ],
+    "帰る・入る・切る・知る・走る・要る・しゃべる đều là N1."
+  ],
+  verb_ta: [
+    `<span class="b-step acc">N1: った/んだ/いた/いだ/した</span><span class="b-step ok">N2: bỏ ます+た</span><span class="b-step in">N3: した / <ruby>来<rt>き</rt></ruby>た</span>`,
+    [
+      ["<ruby>買います<rt>かいます</rt></ruby>", "買った", "N1: い → った", [["買います","かいます","mua"]]],
+      ["<ruby>待ちます<rt>まちます</rt></ruby>", "待った", "N1: ち → った", [["待ちます","まちます","đợi"]]],
+      ["<ruby>飲みます<rt>のみます</rt></ruby>", "飲んだ", "N1: み → んだ", [["飲みます","のみます","uống"]]],
+      ["<ruby>書きます<rt>かきます</rt></ruby>", "書いた", "N1: き → いた", [["書きます","かきます","viết"]]],
+      ["<ruby>泳ぎます<rt>およぎます</rt></ruby>", "泳いだ", "N1: ぎ → いだ", [["泳ぎます","およぎます","bơi"]]],
+      ["<ruby>話します<rt>はなします</rt></ruby>", "話した", "N1: し → した", [["話します","はなします","nói chuyện"]]],
+      ["<ruby>食べます<rt>たべます</rt></ruby>", "食べた", "N2: bỏ ます + た", [["食べます","たべます","ăn"]]],
+      ["<ruby>行きます<rt>いきます</rt></ruby>", "行った", "Bẫy! いった", [["行きます","いきます","đi"]]]
+    ],
+    "Chỉ cần đổi đuôi đúng mũi tên. Bẫy: 行きます → 行った (không 行いた)."
+  ],
+  verb_noun: [
+    `<span class="b-step in">ます / ています / ません</span><span class="b-arr">→</span><span class="b-step acc">る / ている / ない</span><span class="b-arr">→</span><span class="b-step ok">+ N</span>`,
+    [
+      ["食べます ＋ ケーキ", "食べるケーキ", "bánh sẽ ăn", [["食べる","たべる","ăn"],["ケーキ","ケーキ","bánh kem"]]],
+      ["飲みます ＋ 水", "飲む水", "nước uống", [["飲む","のむ","uống"],["水","みず","nước"]]],
+      ["買います ＋ 本", "買う本", "sách sẽ mua", [["買う","かう","mua"],["本","ほん","sách"]]],
+      ["寝ます ＋ 時間", "寝る時間", "giờ đi ngủ", [["寝る","ねる","ngủ"],["時間","じかん","thời gian"]]],
+      ["立っています ＋ 人", "立っている人", "người đang đứng", [["立っている","たっている","đang đứng"],["人","ひと","người"]]],
+      ["住んでいます ＋ 町", "住んでいる町", "thị trấn đang sống", [["住んでいる","すんでいる","đang sống"],["町","まち","thị trấn"]]],
+      ["知りません ＋ 人", "知らない人", "người không biết", [["知らない","しらない","không biết"],["人","ひと","người"]]],
+      ["食べません ＋ 料理", "食べない料理", "món không ăn", [["食べない","たべない","không ăn"],["料理","りょうり","món ăn"]]]
+    ],
+    "Đặt thẳng trước N: không thêm ます, の hay な."
+  ],
+  np_detect: [
+    `<span class="b-step in">Tìm N chính</span><span class="b-arr">→</span><span class="b-step acc">Gom mô tả</span><span class="b-arr">→</span><span class="b-step ok">Lật ngược</span>`,
+    [
+      ["quyển sách mới", "新しい本", "N chính: sách", [["新しい","あたらしい","mới"],["本","ほん","sách"]]],
+      ["thị trấn yên tĩnh", "静かな町", "N chính: thị trấn", [["静か","しずか","yên tĩnh"],["町","まち","thị trấn"]]],
+      ["nơi không náo nhiệt", "賑やかじゃない所", "N chính: nơi", [["賑やか","にぎやか","náo nhiệt"],["所","ところ","nơi"]]],
+      ["những bông hoa đẹp", "きれいな花", "N chính: hoa", [["きれい","きれい","đẹp"],["花","はな","hoa"]]],
+      ["giáo viên tiếng Nhật", "日本語の先生", "N chính: giáo viên", [["日本語","にほんご","tiếng Nhật"],["先生","せんせい","giáo viên"]]],
+      ["trước nhà ga", "駅の前", "N chính: trước", [["駅","えき","nhà ga"],["前","まえ","trước"]]],
+      ["thời gian ngủ", "寝る時間", "N chính: thời gian", [["寝る","ねる","ngủ"],["時間","じかん","thời gian"]]],
+      ["người đang đứng ở kia", "あそこに立っている人", "N chính: người", [["立っている","たっている","đang đứng"],["人","ひと","người"]]]
+    ],
+    "Lấy cả cụm [N chính + phần mô tả gắn liền], bỏ động từ chính của câu."
+  ],
+  adj_aff_neg: [
+    `<span class="b-step acc">い → くない</span><span class="b-step ok">な → な / じゃない</span>`,
+    [
+      ["寒い ＋ 国 (＋)", "寒い国", "giữ い", [["寒い","さむい","lạnh"],["国","くに","đất nước"]]],
+      ["寒い ＋ 国 (−)", "寒くない国", "bỏ い → くない", [["寒い","さむい","lạnh"],["国","くに","đất nước"]]],
+      ["高い ＋ 山 (−)", "高くない山", "bỏ い → くない", [["高い","たかい","cao"],["山","やま","núi"]]],
+      ["いい ＋ 天気 (−)", "よくない天気", "bẫy: よくない", [["いい","いい","tốt"],["天気","てんき","thời tiết"]]],
+      ["静か ＋ 町 (＋)", "静かな町", "thêm な", [["静か","しずか","yên tĩnh"],["町","まち","thị trấn"]]],
+      ["静か ＋ 町 (−)", "静かじゃない町", "じゃない / ではない", [["静か","しずか","yên tĩnh"],["町","まち","thị trấn"]]],
+      ["きれい ＋ 人 (−)", "きれいじゃない人", "bẫy な-adj", [["きれい","きれい","đẹp"],["人","ひと","người"]]],
+      ["有名 ＋ 本 (−)", "有名ではない本", "bẫy な-adj", [["有名","ゆうめい","nổi tiếng"],["本","ほん","sách"]]]
+    ],
+    "いい → よくない. Không viết 高いくない hay 静かなじゃない."
+  ]
 };
 function lessonHTML(k) {
   const [f, ex, warn] = LESSONS[k];
-  return `<div class="formula">${f}</div>` + ex.map(e => `<details class="ex"><summary>${e[0]}</summary><div>${e[1]}</div></details>`).join("") + `<p>⚠️ ${warn}</p>`;
+  const boxes = ex.map(([inp, out, note, hints]) =>
+    `<div class="ex-box">
+      <div class="ex-main"><span class="b-step in">${inp}</span><span class="b-arr">→</span><span class="b-step ok">${out}</span></div>
+      <div class="ex-sub">${note}</div>
+      ${hints && hints.length ? `<div class="ex-hints">${hints.map(([w, r, m]) => `<span class="ex-hint"><b>${w}</b> <span class="vf">(${r})</span>: ${m}</span>`).join("")}</div>` : ""}
+    </div>`
+  ).join("");
+  return `<div class="flow-row" style="justify-content:center;margin:6px 0 8px;">${f}</div><div class="ex-grid">${boxes}</div><div class="rule-warn">⚠️ ${warn}</div>`;
 }
+document.getElementById("qRule").addEventListener("toggle", e => {
+  const s = e.target.querySelector("summary");
+  if (s) s.textContent = e.target.open ? "📦 Ô quy tắc & 8 ví dụ dễ (chạm để thu gọn)" : "📦 Xem ô quy tắc & 8 ví dụ dễ";
+});
 const card = (k, practice) => `<div class="card topic"><h3>${NAMES[k].replace(/^\d+\.\s*/, "")}</h3>
-  <details data-k="${k}"><summary>📖 Xem bài</summary>${lessonHTML(k)}</details>${practice ? `<button class="btn" data-t="${k}">Làm bài 50 câu</button>` : ""}</div>`;
+  <details data-k="${k}"><summary>📦 Xem ô quy tắc &amp; 8 ví dụ dễ</summary>${lessonHTML(k)}</details>${practice ? `<button class="btn" data-t="${k}">Làm bài 50 câu</button>` : ""}</div>`;
 function renderQuickList() {
   const el = document.getElementById("quickList");
   el.className = "";
@@ -1819,9 +2501,6 @@ function wrapIn(nodes, title) {
 function simplify() {
   const opts = document.getElementById("selCount").closest(".card");
   if (opts) wrapIn([opts], "⚙️ Tuỳ chọn khác");
-  const rules = document.getElementById("vRules");
-  wrapIn([...rules.children], "Bảng đầy đủ (xem thêm)");
-  rules.insertAdjacentHTML("afterbegin", Object.keys(NAMES).filter(k => LESSONS[k]).map(k => card(k, false)).join(""));
   addRuby(document.body);
   new MutationObserver((m, ob) => { ob.disconnect(); addRuby(document.body); ob.observe(document.body, { childList: true, subtree: true, characterData: true }); })
     .observe(document.body, { childList: true, subtree: true, characterData: true });
@@ -1837,6 +2516,747 @@ document.getElementById("copyBtn").addEventListener("click", e => {
 renderQuickList();
 refreshReview();
 simplify();
+
+// ==================== 4 MINI GAMES (DATA + ENGINE) ====================
+
+// 75 N5 verbs with explicit readings (zero furigana guessing!)
+// [grp, cat, stem, stemR, pre, preR, dictEnd, dictEndR, taEnd, taEndR, mean, note]
+const GAME_VERBS = [
+  // N2 (18: 12 regular え-row + 6 special い-row)
+  [2,"n2","食べ","たべ","","","る","る","た","た","ăn","N2: cột え → bỏ ます"],
+  [2,"n2","寝","ね","","","る","る","た","た","ngủ","N2: cột え → bỏ ます"],
+  [2,"n2","教え","おしえ","","","る","る","た","た","dạy","N2: cột え → bỏ ます"],
+  [2,"n2","開け","あけ","","","る","る","た","た","mở","N2: cột え → bỏ ます"],
+  [2,"n2","閉め","しめ","","","る","る","た","た","đóng","N2: cột え → bỏ ます"],
+  [2,"n2","忘れ","わすれ","","","る","る","た","た","quên","N2: cột え → bỏ ます"],
+  [2,"n2","覚え","おぼえ","","","る","る","た","た","nhớ","N2: cột え → bỏ ます"],
+  [2,"n2","出かけ","でかけ","","","る","る","た","た","ra ngoài","N2: cột え → bỏ ます"],
+  [2,"n2","疲れ","つかれ","","","る","る","た","た","mệt","N2: cột え → bỏ ます"],
+  [2,"n2","止め","とめ","","","る","る","た","た","dừng","N2: cột え → bỏ ます"],
+  [2,"n2","見せ","みせ","","","る","る","た","た","cho xem","N2: cột え → bỏ ます"],
+  [2,"n2","調べ","しらべ","","","る","る","た","た","tra cứu","N2: cột え → bỏ ます"],
+  [2,"n2","見","み","","","る","る","た","た","xem","N2* đặc biệt: bỏ ます"],
+  [2,"n2","起き","おき","","","る","る","た","た","thức dậy","N2* đặc biệt (khác 置く N1)"],
+  [2,"n2","借り","かり","","","る","る","た","た","mượn","N2* đặc biệt (khác 帰る N1)"],
+  [2,"n2","浴び","あび","","","る","る","た","た","tắm","N2* đặc biệt: bỏ ます"],
+  [2,"n2","降り","おり","","","る","る","た","た","xuống xe","N2* đặc biệt (khác 降る/ふる N1)"],
+  [2,"n2","着","き","","","る","る","た","た","mặc","N2* đặc biệt (khác 切る N1, 来る N3)"],
+
+  // N1: い・ち・り (15)
+  [1,"ichiri","買","か","い","い","う","う","った","った","mua","い → う / った"],
+  [1,"ichiri","会","あ","い","い","う","う","った","った","gặp","い → う / った"],
+  [1,"ichiri","使","つか","い","い","う","う","った","った","sử dụng","い → う / った"],
+  [1,"ichiri","言","い","い","い","う","う","った","った","nói","い → う / った (đọc いった)"],
+  [1,"ichiri","洗","あら","い","い","う","う","った","った","rửa","い → う / った"],
+  [1,"ichiri","歌","うた","い","い","う","う","った","った","hát","い → う / った"],
+  [1,"ichiri","習","なら","い","い","う","う","った","った","học (từ ai)","い → う / った"],
+  [1,"ichiri","待","ま","ち","ち","つ","つ","った","った","đợi","ち → つ / った"],
+  [1,"ichiri","持","も","ち","ち","つ","つ","った","った","cầm / mang","ち → つ / った"],
+  [1,"ichiri","立","た","ち","ち","つ","つ","った","った","đứng","ち → つ / った"],
+  [1,"ichiri","作","つく","り","り","る","る","った","った","làm / nấu","り → る / った"],
+  [1,"ichiri","乗","の","り","り","る","る","った","った","lên xe","り → る / った"],
+  [1,"ichiri","撮","と","り","り","る","る","った","った","chụp ảnh","り → る / った"],
+  [1,"ichiri","売","う","り","り","る","る","った","った","bán","り → る / った"],
+  [1,"ichiri","降","ふ","り","り","る","る","った","った","rơi (mưa)","り → る / った (khác 降りる/おりる N2)"],
+
+  // N1: み・び・に (14)
+  [1,"mibini","飲","の","み","み","む","む","んだ","んだ","uống","み → む / んだ"],
+  [1,"mibini","読","よ","み","み","む","む","んだ","んだ","đọc","み → む / んだ"],
+  [1,"mibini","休","やす","み","み","む","む","んだ","んだ","nghỉ ngơi","み → む / んだ"],
+  [1,"mibini","住","す","み","み","む","む","んだ","んだ","sống","み → む / んだ"],
+  [1,"mibini","頼","たの","み","み","む","む","んだ","んだ","nhờ vả","み → む / んだ"],
+  [1,"mibini","進","すす","み","み","む","む","んだ","んだ","tiến lên","み → む / んだ"],
+  [1,"mibini","込","こ","み","み","む","む","んだ","んだ","đông đúc","み → む / んだ"],
+  [1,"mibini","遊","あそ","び","び","ぶ","ぶ","んだ","んだ","chơi","び → ぶ / んだ"],
+  [1,"mibini","呼","よ","び","び","ぶ","ぶ","んだ","んだ","gọi","び → ぶ / んだ"],
+  [1,"mibini","飛","と","び","び","ぶ","ぶ","んだ","んだ","bay","び → ぶ / んだ"],
+  [1,"mibini","学","まな","び","び","ぶ","ぶ","んだ","んだ","học hỏi","び → ぶ / んだ"],
+  [1,"mibini","運","はこ","び","び","ぶ","ぶ","んだ","んだ","mang / chở","び → ぶ / んだ"],
+  [1,"mibini","並","なら","び","び","ぶ","ぶ","んだ","んだ","xếp hàng","び → ぶ / んだ"],
+  [1,"mibini","死","し","に","に","ぬ","ぬ","んだ","んだ","chết","に → ぬ / んだ"],
+
+  // N1: き・ぎ・し (16)
+  [1,"kigishi","書","か","き","き","く","く","いた","いた","viết","き → く / いた"],
+  [1,"kigishi","聞","き","き","き","く","く","いた","いた","nghe / hỏi","き → く / いた"],
+  [1,"kigishi","歩","ある","き","き","く","く","いた","いた","đi bộ","き → く / いた"],
+  [1,"kigishi","働","はたら","き","き","く","く","いた","いた","làm việc","き → く / いた"],
+  [1,"kigishi","咲","さ","き","き","く","く","いた","いた","nở hoa","き → く / いた"],
+  [1,"kigishi","弾","ひ","き","き","く","く","いた","いた","chơi đàn","き → く / いた"],
+  [1,"kigishi","置","お","き","き","く","く","いた","いた","đặt / để","き → く / いた (khác 起きる N2)"],
+  [1,"kigishi","泳","およ","ぎ","ぎ","ぐ","ぐ","いだ","いだ","bơi","ぎ → ぐ / いだ"],
+  [1,"kigishi","脱","ぬ","ぎ","ぎ","ぐ","ぐ","いだ","いだ","cởi","ぎ → ぐ / いだ"],
+  [1,"kigishi","急","いそ","ぎ","ぎ","ぐ","ぐ","いだ","いだ","vội","ぎ → ぐ / いだ"],
+  [1,"kigishi","話","はな","し","し","す","す","した","した","nói chuyện","し → す / した"],
+  [1,"kigishi","出","だ","し","し","す","す","した","した","nộp / lấy ra","し → す / した"],
+  [1,"kigishi","貸","か","し","し","す","す","した","した","cho mượn","し → す / した"],
+  [1,"kigishi","押","お","し","し","す","す","した","した","ấn / đẩy","し → す / した"],
+  [1,"kigishi","消","け","し","し","す","す","した","した","tắt / xóa","し → す / した"],
+  [1,"kigishi","探","さが","し","し","す","す","した","した","tìm kiếm","し → す / した"],
+
+  // Boss: N1 exceptions + N3 (12)
+  [1,"boss","行","い","き","き","く","く","った","った","đi","Bẫy! 行きます → 行った (đọc いった)"],
+  [1,"boss","帰","かえ","り","り","る","る","った","った","về nhà","Bẫy N1* (giống N2 nhưng là N1)"],
+  [1,"boss","入","はい","り","り","る","る","った","った","vào","Bẫy N1* (giống N2 nhưng là N1)"],
+  [1,"boss","切","き","り","り","る","る","った","った","cắt","Bẫy N1* (khác 着る N2, 来る N3)"],
+  [1,"boss","知","し","り","り","る","る","った","った","biết","Bẫy N1* (giống N2 nhưng là N1)"],
+  [1,"boss","走","はし","り","り","る","る","った","った","chạy","Bẫy N1* (giống N2 nhưng là N1)"],
+  [1,"boss","要","い","り","り","る","る","った","った","cần","Bẫy N1* (đọc いった)"],
+  [1,"boss","しゃべ","しゃべ","り","り","る","る","った","った","tán gẫu","Bẫy N1* (giống N2 nhưng là N1)"],
+  [3,"boss","","","し","し","する","する","した","した","làm","N3 bất quy tắc: học thuộc"],
+  [3,"boss","","","来","き","来る","くる","来た","きた","đến","N3: 来る (くる) / 来た (きた)"],
+  [3,"boss","勉強","べんきょう","し","し","する","する","した","した","học","N3: N + します"],
+  [3,"boss","掃除","そうじ","し","し","する","する","した","した","dọn dẹp","N3: N + します"]
+];
+
+// 54 adjectives for Game 3 (い vs な)
+// [word, read, type, mean, sampleNoun, sampleNounR, sampleNounM, isTrap]
+const GAME_ADJS = [
+  ["新しい","あたらしい","i","mới","本","ほん","sách",0],
+  ["古い","ふるい","i","cũ","家","いえ","nhà",0],
+  ["大きい","おおきい","i","to / lớn","部屋","へや","phòng",0],
+  ["小さい","ちいさい","i","nhỏ","町","まち","thị trấn",0],
+  ["高い","たかい","i","cao / đắt","山","やま","núi",0],
+  ["安い","やすい","i","rẻ","店","みせ","cửa hàng",0],
+  ["寒い","さむい","i","lạnh (trời)","国","くに","đất nước",0],
+  ["暑い","あつい","i","nóng (trời)","夏","なつ","mùa hè",0],
+  ["熱い","あつい","i","nóng (đồ vật)","お茶","おちゃ","trà",0],
+  ["冷たい","つめたい","i","lạnh (đồ vật)","水","みず","nước",0],
+  ["美味しい","おいしい","i","ngon","料理","りょうり","món ăn",0],
+  ["楽しい","たのしい","i","vui","話","はなし","chuyện",0],
+  ["難しい","むずかしい","i","khó","漢字","かんじ","chữ Hán",0],
+  ["易しい","やさしい","i","dễ (bài)","テスト","テスト","bài kiểm tra",0],
+  ["優しい","やさしい","i","hiền dịu","先生","せんせい","giáo viên",0],
+  ["忙しい","いそがしい","i","bận rộn","週","しゅう","tuần",0],
+  ["面白い","おもしろい","i","thú vị","映画","えいが","phim",0],
+  ["広い","ひろい","i","rộng","公園","こうえん","công viên",0],
+  ["狭い","せまい","i","hẹp","道","みち","đường",0],
+  ["長い","ながい","i","dài","髪","かみ","tóc",0],
+  ["短い","みじかい","i","ngắn","話","はなし","chuyện",0],
+  ["重い","おもい","i","nặng","荷物","にもつ","hành lý",0],
+  ["軽い","かるい","i","nhẹ","カバン","カバン","cặp",0],
+  ["悪い","わるい","i","xấu / tệ","人","ひと","người",0],
+  ["いい","いい","i","tốt / đẹp","天気","てんき","thời tiết",1],
+  ["かっこいい","かっこいい","i","ngầu / đẹp trai","人","ひと","người",1],
+  ["静か","しずか","na","yên tĩnh","町","まち","thị trấn",0],
+  ["賑やか","にぎやか","na","náo nhiệt","所","ところ","nơi",0],
+  ["暇","ひま","na","rảnh rỗi","日","ひ","ngày",0],
+  ["大変","たいへん","na","vất vả","仕事","しごと","công việc",0],
+  ["大切","たいせつ","na","quan trọng","時間","じかん","thời gian",0],
+  ["丈夫","じょうぶ","na","bền / chắc","靴","くつ","giày",0],
+  ["安全","あんぜん","na","an toàn","道","みち","đường",0],
+  ["危険","きけん","na","nguy hiểm","場所","ばしょ","nơi",0],
+  ["真面目","まじめ","na","nghiêm túc","学生","がくせい","học sinh",0],
+  ["自由","じゆう","na","tự do","時間","じかん","thời gian",0],
+  ["特別","とくべつ","na","đặc biệt","日","ひ","ngày",0],
+  ["必要","ひつよう","na","cần thiết","物","もの","đồ vật",0],
+  ["きれい","きれい","na","đẹp / sạch","花","はな","hoa",1],
+  ["有名","ゆうめい","na","nổi tiếng","本","ほん","sách",1],
+  ["嫌い","きらい","na","ghét","野菜","やさい","rau",1],
+  ["丁寧","ていねい","na","lịch sự","言葉","ことば","lời nói",1],
+  ["得意","とくい","na","giỏi về","料理","りょうり","nấu ăn",1],
+  ["失礼","しつれい","na","thất lễ","人","ひと","người",1],
+  ["好き","すき","na","thích","音楽","おんがく","nhạc",1],
+  ["上手","じょうず","na","giỏi","人","ひと","người",1],
+  ["下手","へた","na","kém","料理","りょうり","món ăn",1],
+  ["苦手","にがて","na","kém / ngại","漢字","かんじ","chữ Hán",1],
+  ["元気","げんき","na","khỏe mạnh","子ども","こども","trẻ em",1],
+  ["親切","しんせつ","na","tốt bụng","友達","ともだち","bạn",1],
+  ["便利","べんり","na","tiện lợi","店","みせ","cửa hàng",1],
+  ["不便","ふべん","na","bất tiện","駅","えき","nhà ga",1],
+  ["簡単","かんたん","na","đơn giản","問題","もんだい","câu hỏi",1],
+  ["ハンサム","ハンサム","na","đẹp trai","人","ひと","người",1]
+];
+
+// 48 Noun-Phrase Flip Builder items for Game 4 (12 × 4 types)
+// { cat, viPre, viHead, viMod, slots:[{lbl,w,r,isHead}], extra:[{w,r}], tip }
+const GAME_NPS = [
+  // A. い-Adj + N (12)
+  { cat:"i", viPre:"quyển ", viHead:"sách", viMod:" mới", slots:[{lbl:"Mô tả",w:"新しい",r:"あたらしい"},{lbl:"N chính",w:"本",r:"ほん",isHead:1}], extra:[{w:"な",r:"な"},{w:"の",r:"の"}] },
+  { cat:"i", viPre:"chiếc ", viHead:"xe hơi", viMod:" đắt", slots:[{lbl:"Mô tả",w:"高い",r:"たかい"},{lbl:"N chính",w:"車",r:"くるま",isHead:1}], extra:[{w:"な",r:"な"},{w:"高く",r:"たかく"}] },
+  { cat:"i", viPre:"", viHead:"món ăn", viMod:" ngon", slots:[{lbl:"Mô tả",w:"美味しい",r:"おいしい"},{lbl:"N chính",w:"料理",r:"りょうり",isHead:1}], extra:[{w:"の",r:"の"},{w:"な",r:"な"}] },
+  { cat:"i", viPre:"căn ", viHead:"phòng", viMod:" to", slots:[{lbl:"Mô tả",w:"大きい",r:"おおきい"},{lbl:"N chính",w:"部屋",r:"へや",isHead:1}], extra:[{w:"な",r:"な"},{w:"大きく",r:"おおきく"}] },
+  { cat:"i", viPre:"ly ", viHead:"trà", viMod:" nóng", slots:[{lbl:"Mô tả",w:"熱い",r:"あつい"},{lbl:"N chính",w:"お茶",r:"おちゃ",isHead:1}], extra:[{w:"な",r:"な"},{w:"の",r:"の"}] },
+  { cat:"i", viPre:"", viHead:"thời tiết", viMod:" đẹp", slots:[{lbl:"Mô tả",w:"いい",r:"いい"},{lbl:"N chính",w:"天気",r:"てんき",isHead:1}], extra:[{w:"よく",r:"よく"},{w:"な",r:"な"}] },
+  { cat:"i", viPre:"đất ", viHead:"nước", viMod:" không lạnh", slots:[{lbl:"Mô tả",w:"寒くない",r:"さむくない"},{lbl:"N chính",w:"国",r:"くに",isHead:1}], extra:[{w:"寒い",r:"さむい"},{w:"寒いじゃない",r:"さむいじゃない"}] },
+  { cat:"i", viPre:"cửa ", viHead:"hàng", viMod:" không rẻ", slots:[{lbl:"Mô tả",w:"安くない",r:"やすくない"},{lbl:"N chính",w:"店",r:"みせ",isHead:1}], extra:[{w:"安い",r:"やすい"},{w:"安いじゃない",r:"やすいじゃない"}] },
+  { cat:"i", viPre:"bài ", viHead:"chữ Hán", viMod:" không khó", slots:[{lbl:"Mô tả",w:"難しくない",r:"むずかしくない"},{lbl:"N chính",w:"漢字",r:"かんじ",isHead:1}], extra:[{w:"難しい",r:"むずかしい"},{w:"難しいじゃない",r:"むずかしいじゃない"}] },
+  { cat:"i", viPre:"bộ ", viHead:"phim", viMod:" không thú vị", slots:[{lbl:"Mô tả",w:"面白くない",r:"おもしろくない"},{lbl:"N chính",w:"映画",r:"えいが",isHead:1}], extra:[{w:"面白い",r:"おもしろい"},{w:"の",r:"の"}] },
+  { cat:"i", viPre:"câu ", viHead:"chuyện", viMod:" không vui", slots:[{lbl:"Mô tả",w:"楽しくない",r:"たのしくない"},{lbl:"N chính",w:"話",r:"はなし",isHead:1}], extra:[{w:"楽しい",r:"たのしい"},{w:"な",r:"な"}] },
+  { cat:"i", viPre:"", viHead:"thời tiết", viMod:" không tốt", slots:[{lbl:"Mô tả",w:"よくない",r:"よくない"},{lbl:"N chính",w:"天気",r:"てんき",isHead:1}], extra:[{w:"いくない",r:"いくない"},{w:"いいじゃない",r:"いいじゃない"}], tip:"Bẫy: いい → よくない" },
+
+  // B. な-Adj + N (12)
+  { cat:"na", viPre:"", viHead:"thị trấn", viMod:" yên tĩnh", slots:[{lbl:"Tính từ",w:"静か",r:"しずか"},{lbl:"Nối",w:"な",r:"な"},{lbl:"N chính",w:"町",r:"まち",isHead:1}], extra:[{w:"の",r:"の"},{w:"に",r:"に"}] },
+  { cat:"na", viPre:"bông ", viHead:"hoa", viMod:" đẹp", slots:[{lbl:"Tính từ",w:"きれい",r:"きれい"},{lbl:"Nối",w:"な",r:"な"},{lbl:"N chính",w:"花",r:"はな",isHead:1}], extra:[{w:"の",r:"の"},{w:"に",r:"に"}], tip:"Bẫy: きれい là đuôi な" },
+  { cat:"na", viPre:"quyển ", viHead:"sách", viMod:" nổi tiếng", slots:[{lbl:"Tính từ",w:"有名",r:"ゆうめい"},{lbl:"Nối",w:"な",r:"な"},{lbl:"N chính",w:"本",r:"ほん",isHead:1}], extra:[{w:"の",r:"の"},{w:"に",r:"に"}], tip:"Bẫy: 有名 là đuôi な" },
+  { cat:"na", viPre:"người ", viHead:"bạn", viMod:" tốt bụng", slots:[{lbl:"Tính từ",w:"親切",r:"しんせつ"},{lbl:"Nối",w:"な",r:"な"},{lbl:"N chính",w:"友達",r:"ともだち",isHead:1}], extra:[{w:"の",r:"の"},{w:"に",r:"に"}] },
+  { cat:"na", viPre:"cửa ", viHead:"hàng", viMod:" tiện lợi", slots:[{lbl:"Tính từ",w:"便利",r:"べんり"},{lbl:"Nối",w:"な",r:"な"},{lbl:"N chính",w:"店",r:"みせ",isHead:1}], extra:[{w:"の",r:"の"},{w:"に",r:"に"}] },
+  { cat:"na", viPre:"loại ", viHead:"nhạc", viMod:" yêu thích", slots:[{lbl:"Tính từ",w:"好き",r:"すき"},{lbl:"Nối",w:"な",r:"な"},{lbl:"N chính",w:"音楽",r:"おんがく",isHead:1}], extra:[{w:"の",r:"の"},{w:"を",r:"を"}] },
+  { cat:"na", viPre:"", viHead:"nơi", viMod:" không náo nhiệt", slots:[{lbl:"Tính từ",w:"賑やか",r:"にぎやか"},{lbl:"Phủ định",w:"じゃない",r:"じゃない"},{lbl:"N chính",w:"所",r:"ところ",isHead:1}], extra:[{w:"くない",r:"くない"},{w:"な",r:"な"}] },
+  { cat:"na", viPre:"", viHead:"người", viMod:" không rảnh", slots:[{lbl:"Tính từ",w:"暇",r:"ひま"},{lbl:"Phủ định",w:"じゃない",r:"じゃない"},{lbl:"N chính",w:"人",r:"ひと",isHead:1}], extra:[{w:"くない",r:"くない"},{w:"な",r:"な"}] },
+  { cat:"na", viPre:"câu ", viHead:"hỏi", viMod:" không đơn giản", slots:[{lbl:"Tính từ",w:"簡単",r:"かんたん"},{lbl:"Phủ định",w:"じゃない",r:"じゃない"},{lbl:"N chính",w:"問題",r:"もんだい",isHead:1}], extra:[{w:"くない",r:"くない"},{w:"な",r:"な"}] },
+  { cat:"na", viPre:"loại ", viHead:"rau", viMod:" không ghét", slots:[{lbl:"Tính từ",w:"嫌い",r:"きらい"},{lbl:"Phủ định",w:"じゃない",r:"じゃない"},{lbl:"N chính",w:"野菜",r:"やさい",isHead:1}], extra:[{w:"くない",r:"くない"},{w:"な",r:"な"}], tip:"Bẫy: 嫌い là đuôi な" },
+  { cat:"na", viPre:"con ", viHead:"đường", viMod:" không an toàn", slots:[{lbl:"Tính từ",w:"安全",r:"あんぜん"},{lbl:"Phủ định",w:"じゃない",r:"じゃない"},{lbl:"N chính",w:"道",r:"みち",isHead:1}], extra:[{w:"くない",r:"くない"},{w:"な",r:"な"}] },
+  { cat:"na", viPre:"", viHead:"người", viMod:" không đẹp", slots:[{lbl:"Tính từ",w:"きれい",r:"きれい"},{lbl:"Phủ định",w:"じゃない",r:"じゃない"},{lbl:"N chính",w:"人",r:"ひと",isHead:1}], extra:[{w:"くない",r:"くない"},{w:"な",r:"な"}], tip:"Bẫy: きれい → きれいじゃない" },
+
+  // C. N1 の N2 (12)
+  { cat:"no", viPre:"", viHead:"sách", viMod:" của tôi", slots:[{lbl:"N phụ",w:"私",r:"わたし"},{lbl:"Nối",w:"の",r:"の"},{lbl:"N chính",w:"本",r:"ほん",isHead:1}], extra:[{w:"な",r:"な"},{w:"に",r:"に"}] },
+  { cat:"no", viPre:"", viHead:"giáo viên", viMod:" tiếng Nhật", slots:[{lbl:"N phụ",w:"日本語",r:"にほんご"},{lbl:"Nối",w:"の",r:"の"},{lbl:"N chính",w:"先生",r:"せんせい",isHead:1}], extra:[{w:"な",r:"な"},{w:"に",r:"に"}] },
+  { cat:"no", viPre:"", viHead:"chìa khóa", viMod:" xe ô tô", slots:[{lbl:"N phụ",w:"車",r:"くるま"},{lbl:"Nối",w:"の",r:"の"},{lbl:"N chính",w:"かぎ",r:"かぎ",isHead:1}], extra:[{w:"な",r:"な"},{w:"を",r:"を"}] },
+  { cat:"no", viPre:"phía ", viHead:"trước", viMod:" nhà ga", slots:[{lbl:"N phụ",w:"駅",r:"えき"},{lbl:"Nối",w:"の",r:"の"},{lbl:"N chính",w:"前",r:"まえ",isHead:1}], extra:[{w:"に",r:"に"},{w:"な",r:"な"}] },
+  { cat:"no", viPre:"bên ", viHead:"trên", viMod:" bàn", slots:[{lbl:"N phụ",w:"机",r:"つくえ"},{lbl:"Nối",w:"の",r:"の"},{lbl:"N chính",w:"上",r:"うえ",isHead:1}], extra:[{w:"で",r:"で"},{w:"な",r:"な"}] },
+  { cat:"no", viPre:"tờ ", viHead:"báo", viMod:" hôm qua", slots:[{lbl:"N phụ",w:"きのう",r:"きのう"},{lbl:"Nối",w:"の",r:"の"},{lbl:"N chính",w:"新聞",r:"しんぶん",isHead:1}], extra:[{w:"な",r:"な"},{w:"を",r:"を"}] },
+  { cat:"no", viPre:"bài ", viHead:"kiểm tra", viMod:" ngày mai", slots:[{lbl:"N phụ",w:"あした",r:"あした"},{lbl:"Nối",w:"の",r:"の"},{lbl:"N chính",w:"テスト",r:"テスト",isHead:1}], extra:[{w:"な",r:"な"},{w:"に",r:"に"}] },
+  { cat:"no", viPre:"", viHead:"món ăn", viMod:" Nhật Bản", slots:[{lbl:"N phụ",w:"日本",r:"にほん"},{lbl:"Nối",w:"の",r:"の"},{lbl:"N chính",w:"料理",r:"りょうり",isHead:1}], extra:[{w:"な",r:"な"},{w:"で",r:"で"}] },
+  { cat:"no", viPre:"", viHead:"quà", viMod:" sinh nhật", slots:[{lbl:"N phụ",w:"誕生日",r:"たんじょうび"},{lbl:"Nối",w:"の",r:"の"},{lbl:"N chính",w:"プレゼント",r:"プレゼント",isHead:1}], extra:[{w:"な",r:"な"},{w:"に",r:"に"}] },
+  { cat:"no", viPre:"", viHead:"cà phê", viMod:" Việt Nam", slots:[{lbl:"N phụ",w:"ベトナム",r:"ベトナム"},{lbl:"Nối",w:"の",r:"の"},{lbl:"N chính",w:"コーヒー",r:"コーヒー",isHead:1}], extra:[{w:"な",r:"な"},{w:"に",r:"に"}] },
+  { cat:"no", viPre:"", viHead:"từ điển", viMod:" tiếng Anh", slots:[{lbl:"N phụ",w:"英語",r:"えいご"},{lbl:"Nối",w:"の",r:"の"},{lbl:"N chính",w:"辞書",r:"じしょ",isHead:1}], extra:[{w:"な",r:"な"},{w:"を",r:"を"}] },
+  { cat:"no", viPre:"", viHead:"ảnh", viMod:" du lịch", slots:[{lbl:"N phụ",w:"旅行",r:"りょこう"},{lbl:"Nối",w:"の",r:"の"},{lbl:"N chính",w:"写真",r:"しゃしん",isHead:1}], extra:[{w:"な",r:"な"},{w:"で",r:"で"}] },
+
+  // D. V ngắn + N (12)
+  { cat:"v", viPre:"cái ", viHead:"bánh", viMod:" sẽ ăn", slots:[{lbl:"V ngắn",w:"食べる",r:"たべる"},{lbl:"N chính",w:"ケーキ",r:"ケーキ",isHead:1}], extra:[{w:"食べます",r:"たべます"},{w:"の",r:"の"}] },
+  { cat:"v", viPre:"", viHead:"thời gian", viMod:" đi ngủ", slots:[{lbl:"V ngắn",w:"寝る",r:"ねる"},{lbl:"N chính",w:"時間",r:"じかん",isHead:1}], extra:[{w:"寝ます",r:"ねます"},{w:"の",r:"の"}] },
+  { cat:"v", viPre:"quyển ", viHead:"sách", viMod:" sẽ mua", slots:[{lbl:"V ngắn",w:"買う",r:"かう"},{lbl:"N chính",w:"本",r:"ほん",isHead:1}], extra:[{w:"買います",r:"かいます"},{w:"な",r:"な"}] },
+  { cat:"v", viPre:"", viHead:"nước", viMod:" để uống", slots:[{lbl:"V ngắn",w:"飲む",r:"のむ"},{lbl:"N chính",w:"水",r:"みず",isHead:1}], extra:[{w:"飲みます",r:"のみます"},{w:"の",r:"の"}] },
+  { cat:"v", viPre:"xe ", viHead:"buýt", viMod:" đi (đến đó)", slots:[{lbl:"V ngắn",w:"行く",r:"いく"},{lbl:"N chính",w:"バス",r:"バス",isHead:1}], extra:[{w:"行きます",r:"いきます"},{w:"の",r:"の"}] },
+  { cat:"v", viPre:"", viHead:"người", viMod:" đang đứng", slots:[{lbl:"V ngắn",w:"立っている",r:"たっている"},{lbl:"N chính",w:"人",r:"ひと",isHead:1}], extra:[{w:"立っています",r:"たっています"},{w:"の",r:"の"}] },
+  { cat:"v", viPre:"", viHead:"nơi", viMod:" đang sống", slots:[{lbl:"V ngắn",w:"住んでいる",r:"すんでいる"},{lbl:"N chính",w:"所",r:"ところ",isHead:1}], extra:[{w:"住んでいます",r:"すんでいます"},{w:"な",r:"な"}] },
+  { cat:"v", viPre:"quyển ", viHead:"sách", viMod:" đang đọc", slots:[{lbl:"V ngắn",w:"読んでいる",r:"よんでいる"},{lbl:"N chính",w:"本",r:"ほん",isHead:1}], extra:[{w:"読んでいます",r:"よんでいます"},{w:"の",r:"の"}] },
+  { cat:"v", viPre:"đứa ", viHead:"trẻ", viMod:" đang chơi", slots:[{lbl:"V ngắn",w:"遊んでいる",r:"あそんでいる"},{lbl:"N chính",w:"子ども",r:"こども",isHead:1}], extra:[{w:"遊んでいます",r:"あそんでいます"},{w:"の",r:"の"}] },
+  { cat:"v", viPre:"", viHead:"người", viMod:" không biết", slots:[{lbl:"V ngắn",w:"知らない",r:"しらない"},{lbl:"N chính",w:"人",r:"ひと",isHead:1}], extra:[{w:"知りません",r:"しりません"},{w:"の",r:"の"}] },
+  { cat:"v", viPre:"", viHead:"món ăn", viMod:" không ăn", slots:[{lbl:"V ngắn",w:"食べない",r:"たべない"},{lbl:"N chính",w:"料理",r:"りょうり",isHead:1}], extra:[{w:"食べません",r:"たべません"},{w:"な",r:"な"}] },
+  { cat:"v", viPre:"từ", viHead:" ngữ", viMod:" không dùng", slots:[{lbl:"V ngắn",w:"使わない",r:"つかわない"},{lbl:"N chính",w:"言葉",r:"ことば",isHead:1}], extra:[{w:"使いません",r:"つかいません"},{w:"の",r:"の"}] }
+];
+
+let g1Mode = "both"; // "dict" | "ta" | "both"
+let mgState = null;
+
+function loadGameProg() {
+  try { return JSON.parse(localStorage.getItem("n5_game_prog") || "{}"); } catch { return {}; }
+}
+function saveGameProg(p) {
+  try { localStorage.setItem("n5_game_prog", JSON.stringify(p)); } catch {}
+}
+function starsOf(ok, total) {
+  const r = total ? ok / total : 0;
+  return r >= 0.9 ? 3 : r >= 0.7 ? 2 : r >= 0.5 ? 1 : 0;
+}
+function starsStr(n) { return "★".repeat(n) + "☆".repeat(3 - n); }
+function rubyHtml(w, r) { return !r || w === r ? w : `<ruby>${w}<rt>${r}</rt></ruby>`; }
+
+function g1Levels() {
+  const n = GAME_VERBS.filter(v => v[1] === "n2").length;
+  const i = GAME_VERBS.filter(v => v[1] === "ichiri").length;
+  const m = GAME_VERBS.filter(v => v[1] === "mibini").length;
+  const k = GAME_VERBS.filter(v => v[1] === "kigishi").length;
+  const b = GAME_VERBS.filter(v => v[1] === "boss").length;
+  const mul = g1Mode === "both" ? 2 : 1;
+  return [
+    { id: "n2", label: "Màn 1 · Nhóm 2", sub: `${n * mul} câu` },
+    { id: "ichiri", label: "Màn 2 · い・ち・り", sub: `${i * mul} câu` },
+    { id: "mibini", label: "Màn 3 · み・び・に", sub: `${m * mul} câu` },
+    { id: "kigishi", label: "Màn 4 · き・ぎ・し", sub: `${k * mul} câu` },
+    { id: "boss", label: "Màn 5 · Bẫy & N3", sub: `${b * mul} câu` },
+    { id: "all", label: `Chơi hết (${GAME_VERBS.length * mul} câu)`, sub: "trộn tất cả", full: true }
+  ];
+}
+
+function g2Levels() {
+  return [
+    { id: "easy", label: "Vòng 1 · Dễ", sub: "24 từ" },
+    { id: "mix", label: "Vòng 2 · Lẫn", sub: "27 từ" },
+    { id: "trap", label: "Vòng 3 · Bẫy N1*/N2*", sub: "24 từ" },
+    { id: "all", label: `Chơi hết (${GAME_VERBS.length} từ)`, sub: "N1 / N2 / N3", full: true }
+  ];
+}
+
+function g3Levels() {
+  const traps = GAME_ADJS.filter(a => a[7]).length;
+  return [
+    { id: "basic", label: "Vòng 1 · Cơ bản", sub: "18 từ" },
+    { id: "more", label: "Vòng 2 · Mở rộng", sub: "18 từ" },
+    { id: "trap", label: "Vòng 3 · Săn từ bẫy", sub: `${traps} từ` },
+    { id: "all", label: `Chơi hết (${GAME_ADJS.length} từ)`, sub: "い vs な", full: true }
+  ];
+}
+
+function g4Levels() {
+  return [
+    { id: "i", label: "Loại A · い + N", sub: "12 câu" },
+    { id: "na", label: "Loại B · な + N", sub: "12 câu" },
+    { id: "no", label: "Loại C · N の N", sub: "12 câu" },
+    { id: "v", label: "Loại D · V + N", sub: "12 câu" },
+    { id: "all", label: `Trộn cả 4 (${GAME_NPS.length} câu)`, sub: "đủ loại", full: true }
+  ];
+}
+
+function progKey(game, lvl) { return game === "g1" ? `${game}_${g1Mode}_${lvl}` : `${game}_${lvl}`; }
+
+function renderGameHub() {
+  const prog = loadGameProg();
+  const totalStars = Object.values(prog).reduce((s, x) => s + (x.stars || 0), 0);
+  document.getElementById("mgTotalStars").textContent = `⭐ ${totalStars} sao`;
+
+  const mkLvls = (game, levels) => levels.map(l => {
+    const rec = prog[progKey(game, l.id)];
+    const st = rec ? `<span class="mg-stars">${starsStr(rec.stars)}</span>` : `<span>${l.sub}</span>`;
+    return `<button type="button" class="mg-lvl ${l.full ? "full" : ""}" data-g="${game}" data-l="${l.id}">
+      <b>${l.label}</b><span><span>${l.sub}</span>${rec ? st : ""}</span>
+    </button>`;
+  }).join("");
+
+  document.getElementById("mgHub").innerHTML = `
+    <div class="mg-card g1">
+      <div class="mg-card-head">
+        <div><span class="mg-badge">GAME 1 · XANH DƯƠNG</span><div class="mg-title">Thay đuôi thần tốc (ます → る / た)</div></div>
+      </div>
+      <div class="mg-desc">Từ tách sẵn 2 ô, chữ cần đổi được tô vàng. Chạm đúng cục đuôi để chữ tự biến hình!</div>
+      <div class="mg-mode-row">
+        <button type="button" class="mg-mode-btn ${g1Mode==="dict"?"active":""}" data-g1m="dict">Chỉ thể る</button>
+        <button type="button" class="mg-mode-btn ${g1Mode==="ta"?"active":""}" data-g1m="ta">Chỉ thể た</button>
+        <button type="button" class="mg-mode-btn ${g1Mode==="both"?"active":""}" data-g1m="both">Cả る + た</button>
+      </div>
+      <div class="mg-levels">${mkLvls("g1", g1Levels())}</div>
+    </div>
+
+    <div class="mg-card g2">
+      <div class="mg-card-head">
+        <div><span class="mg-badge">GAME 2 · XANH LÁ</span><div class="mg-title">Phân giỏ N1 / N2 / N3</div></div>
+      </div>
+      <div class="mg-desc">Nhìn chữ tô vàng trước ます, bấm nhanh vào giỏ đúng. Quen mắt là chia る/た cực dễ!</div>
+      <div class="mg-levels">${mkLvls("g2", g2Levels())}</div>
+    </div>
+
+    <div class="mg-card g3">
+      <div class="mg-card-head">
+        <div><span class="mg-badge">GAME 3 · CAM</span><div class="mg-title">Thật / Bẫy: Đuôi い hay な?</div></div>
+      </div>
+      <div class="mg-desc">2 nút bấm to bằng ngón cái. Bấm đúng chữ tự ghép ra cụm mẫu (+ / −) để nhớ tự nhiên!</div>
+      <div class="mg-levels">${mkLvls("g3", g3Levels())}</div>
+    </div>
+
+    <div class="mg-card g4">
+      <div class="mg-card-head">
+        <div><span class="mg-badge">GAME 4 · TÍM</span><div class="mg-title">Lật ô tạo Cụm danh từ</div></div>
+      </div>
+      <div class="mg-desc">Gắn sẵn nhãn [Mô tả] → [N chính]. Chạm thẻ lật ngược Việt → Nhật, nhắc ngay khi đặt ngược!</div>
+      <div class="mg-levels">${mkLvls("g4", g4Levels())}</div>
+    </div>
+  `;
+
+  document.querySelectorAll(".mg-mode-btn").forEach(b => b.addEventListener("click", () => {
+    g1Mode = b.dataset.g1m;
+    renderGameHub();
+  }));
+  document.querySelectorAll(".mg-lvl").forEach(b => b.addEventListener("click", () => startGame(b.dataset.g, b.dataset.l)));
+}
+
+function makeG1Item(v, form) {
+  const [grp, cat, stem, stemR, pre, preR, dictEnd, dictEndR, taEnd, taEndR, mean, note] = v;
+  const masu = stem + pre + "ます";
+  const masuR = stemR + preR + "ます";
+  const ans = form === "dict" ? dictEnd : taEnd;
+  const ansR = form === "dict" ? dictEndR : taEndR;
+  const fullOut = grp === 1 ? stem + ans : (grp === 2 ? stem + ans : stem + ans);
+  const fullOutR = grp === 1 ? stemR + ansR : stemR + ansR;
+  const dispOut = (grp === 3 && pre === "来") ? `${fullOut} (${fullOutR})` : fullOut;
+  let distractors = [];
+  if (form === "dict") {
+    if (grp === 2) distractors = ["った", "く", "う", "つ"];
+    else if (grp === 3) distractors = pre === "来" ? ["きる", "こる", "くう"] : ["しる", "すう", "しう"];
+    else {
+      const pool = ["う", "つ", "る", "む", "ぶ", "ぬ", "く", "ぐ", "す"];
+      const near = { "う":["つ","る"], "つ":["う","る"], "る":["う","つ"], "む":["ぶ","ぬ"], "ぶ":["む","ぬ"], "ぬ":["む","ぶ"], "く":["ぐ","う"], "ぐ":["く","う"], "す":["つ","く"] };
+      distractors = [...(near[ans] || []), ...shuffle(pool.filter(x => x !== ans))];
+    }
+  } else {
+    if (grp === 2) distractors = ["った", "んだ", "いた", "した"];
+    else if (grp === 3) distractors = pre === "来" ? ["きった", "くた", "こた"] : ["しった", "すた", "すった"];
+    else distractors = ["った", "んだ", "いた", "いだ", "した", "た"];
+  }
+  const opts = [ans, ...[...new Set(distractors)].filter(x => x !== ans)].slice(0, 4).map(x => {
+    const label = (grp === 3 && pre === "来")
+      ? (x === "来る" ? "来る" : x === "来た" ? "来た" : x)
+      : x;
+    const sub = (grp === 3 && pre === "来")
+      ? (x === "来る" ? "くる" : x === "来た" ? "きた" : "")
+      : "";
+    return { v: x, label, sub };
+  });
+  return {
+    type: "g1", form, grp, stem, stemR, pre, preR, masu, masuR, ans, ansR,
+    fullOut, fullOutR, dispOut, mean, note, opts: shuffle(opts),
+    speak: fullOutR
+  };
+}
+
+function buildGameDeck(game, lvl) {
+  if (game === "g1") {
+    const list = lvl === "all" ? GAME_VERBS : GAME_VERBS.filter(v => v[1] === lvl);
+    const items = [];
+    list.forEach(v => {
+      if (g1Mode === "dict" || g1Mode === "both") items.push(makeG1Item(v, "dict"));
+      if (g1Mode === "ta" || g1Mode === "both") items.push(makeG1Item(v, "ta"));
+    });
+    return shuffle(items);
+  }
+  if (game === "g2") {
+    let list;
+    if (lvl === "easy") {
+      list = [...GAME_VERBS.filter(v => v[1] === "n2").slice(0, 12), ...GAME_VERBS.filter(v => v[1] === "ichiri").slice(0, 8), ...GAME_VERBS.filter(v => v[1] === "boss").slice(8, 12)];
+    } else if (lvl === "mix") {
+      list = [...GAME_VERBS.filter(v => v[1] === "ichiri").slice(8), ...GAME_VERBS.filter(v => v[1] === "mibini").slice(0, 10), ...GAME_VERBS.filter(v => v[1] === "kigishi").slice(0, 10)];
+    } else if (lvl === "trap") {
+      const n2s = GAME_VERBS.filter(v => v[1] === "n2").slice(12); // 6 special N2*
+      const boss = GAME_VERBS.filter(v => v[1] === "boss"); // 12 boss
+      const extras = GAME_VERBS.filter(v => v[1] !== "n2" && ["降","置","貸","探","飲","遊"].includes(v[2]));
+      list = [...n2s, ...boss, ...extras];
+    } else {
+      list = GAME_VERBS;
+    }
+    return shuffle(list.map(v => {
+      const [grp, cat, stem, stemR, pre, preR, dictEnd, dictEndR, taEnd, taEndR, mean, note] = v;
+      const masu = stem + pre + "ます";
+      const masuR = stemR + preR + "ます";
+      return { type: "g2", grp, cat, stem, stemR, pre, preR, masu, masuR, fullOut: stem + (grp === 1 ? dictEnd : dictEnd), fullOutR: stemR + dictEndR, mean, note, speak: masuR };
+    }));
+  }
+  if (game === "g3") {
+    let list;
+    if (lvl === "basic") list = [...GAME_ADJS.filter(a => a[2] === "i" && !a[7]).slice(0, 9), ...GAME_ADJS.filter(a => a[2] === "na" && !a[7]).slice(0, 9)];
+    else if (lvl === "more") list = [...GAME_ADJS.filter(a => a[2] === "i" && !a[7]).slice(9), ...GAME_ADJS.filter(a => a[2] === "na" && !a[7]).slice(9)];
+    else if (lvl === "trap") list = GAME_ADJS.filter(a => a[7]);
+    else list = GAME_ADJS;
+    return shuffle(list.map(([w, r, t, m, sn, sr, sm, isTrap]) => {
+      const aff = t === "i" ? `${w}${sn}` : `${w}な${sn}`;
+      const affR = t === "i" ? `${r}${sr}` : `${r}な${sr}`;
+      const neg = t === "i"
+        ? (w === "いい" ? `よくない${sn}` : w === "かっこいい" ? `かっこよくない${sn}` : `${w.slice(0,-1)}くない${sn}`)
+        : `${w}じゃない${sn}`;
+      return { type: "g3", w, r, t, m, sn, sr, sm, isTrap, aff, affR, neg, speak: affR };
+    }));
+  }
+  // g4
+  const list = lvl === "all" ? GAME_NPS : GAME_NPS.filter(x => x.cat === lvl);
+  return shuffle(list.map(it => {
+    const tiles = shuffle([...it.slots.map((s, idx) => ({ w: s.w, r: s.r, isHead: !!s.isHead, id: `s${idx}` })), ...it.extra.map((e, idx) => ({ w: e.w, r: e.r, isHead: false, id: `e${idx}` }))]);
+    const ansW = it.slots.map(s => s.w).join("");
+    const ansR = it.slots.map(s => s.r).join("");
+    return { type: "g4", ...it, tiles, ansW, ansR, speak: ansR };
+  }));
+}
+
+function gameMeta(game, lvl) {
+  if (game === "g1") return { cls: "g1", title: "Thay đuôi る/た", lvlName: (g1Levels().find(x => x.id === lvl) || {}).label || lvl, next: ["n2","ichiri","mibini","kigishi","boss"][["n2","ichiri","mibini","kigishi","boss"].indexOf(lvl) + 1] };
+  if (game === "g2") return { cls: "g2", title: "Phân giỏ N1/N2/N3", lvlName: (g2Levels().find(x => x.id === lvl) || {}).label || lvl, next: ["easy","mix","trap"][["easy","mix","trap"].indexOf(lvl) + 1] };
+  if (game === "g3") return { cls: "g3", title: "Thật/Bẫy い vs な", lvlName: (g3Levels().find(x => x.id === lvl) || {}).label || lvl, next: ["basic","more","trap"][["basic","more","trap"].indexOf(lvl) + 1] };
+  return { cls: "g4", title: "Lật ô Cụm N", lvlName: (g4Levels().find(x => x.id === lvl) || {}).label || lvl, next: ["i","na","no","v"][["i","na","no","v"].indexOf(lvl) + 1] };
+}
+
+function startGame(game, lvl, customDeck = null) {
+  const deck = customDeck || buildGameDeck(game, lvl);
+  const meta = gameMeta(game, lvl);
+  mgState = { game, lvl, meta, deck, i: 0, ok: 0, bad: 0, combo: 0, maxCombo: 0, wrongs: [], answered: false, built: [], isRetry: !!customDeck };
+  const vp = document.getElementById("vPlay");
+  vp.className = meta.cls;
+  showTab("vPlay");
+  renderGameQ();
+}
+
+function mgHeaderHtml() {
+  const s = mgState;
+  return `
+    <div class="play-top">
+      <button type="button" class="play-back" id="mgBack">← Thoát</button>
+      <div class="play-info">${s.meta.lvlName} · ${s.i + 1}/${s.deck.length}</div>
+      <div class="play-meta">
+        <span>✓${s.ok}</span>
+        ${s.combo >= 2 ? `<span class="combo-chip">🔥 ${s.combo}</span>` : ""}
+      </div>
+    </div>
+    <div class="play-bar"><i style="width:${(s.i / s.deck.length) * 100}%"></i></div>
+  `;
+}
+
+function highlightPreChar(item) {
+  const base = item.stem + item.pre;
+  if (item.grp === 1 && item.pre) {
+    return `${rubyHtml(item.stem, item.stemR)}<span class="char-hl">${item.pre}</span>ます`;
+  }
+  const chars = [...base];
+  const last = chars.pop() || "";
+  const head = chars.join("");
+  return `<ruby>${head}<span class="char-hl">${last}</span>ます<rt>${item.masuR}</rt></ruby>`;
+}
+
+function renderGameQ() {
+  const s = mgState;
+  const item = s.deck[s.i];
+  s.answered = false;
+  s.built = new Array(item.type === "g4" ? item.slots.length : 0).fill(null);
+
+  const vp = document.getElementById("vPlay");
+  let body = "";
+
+  if (item.type === "g1") {
+    const tag = item.form === "dict" ? "Thể từ điển (る)" : "Thể た";
+    const segs = item.grp === 1
+      ? `<span class="seg">${rubyHtml(item.stem, item.stemR)}</span><span class="seg hl">${item.pre}</span><span class="seg gone">ます</span><span class="seg-arr">→</span><span class="seg">${rubyHtml(item.stem, item.stemR)}</span><span class="seg slot-q" id="mgSlot">？</span>`
+      : item.grp === 2
+        ? `<span class="seg">${rubyHtml(item.stem, item.stemR)}</span><span class="seg hl gone">ます</span><span class="seg-arr">→</span><span class="seg">${rubyHtml(item.stem, item.stemR)}</span><span class="seg slot-q" id="mgSlot">？</span>`
+        : `<span class="seg">${item.stem ? rubyHtml(item.stem, item.stemR) : ""}</span><span class="seg hl">${rubyHtml(item.pre, item.preR)}ます</span><span class="seg-arr">→</span><span class="seg">${item.stem ? rubyHtml(item.stem, item.stemR) : ""}</span><span class="seg slot-q" id="mgSlot">？</span>`;
+    body = `
+      <div class="stage-prompt">Chọn cục đuôi đúng để đổi sang <b>${tag}</b></div>
+      <div class="stage-box">
+        <div class="seg-row">${segs}</div>
+        <div class="stage-mean">Nghĩa: ${item.mean}</div>
+        <div class="stage-hint-tag">Nhóm ${item.grp}${item.pre === "来" ? " · đặc biệt" : ""}</div>
+      </div>
+      <div class="mg-opts">
+        ${item.opts.map(o => `<button type="button" class="mg-opt" data-v="${o.v}">${o.label}${o.sub ? `<small>${o.sub}</small>` : ""}</button>`).join("")}
+      </div>
+    `;
+  } else if (item.type === "g2") {
+    body = `
+      <div class="stage-prompt">Nhìn ô tô vàng trước <b>ます</b> → thuộc nhóm nào?</div>
+      <div class="stage-box">
+        <div class="stage-word">${highlightPreChar(item)}</div>
+        <div class="stage-mean">Nghĩa: ${item.mean}</div>
+      </div>
+      <div class="mg-opts cols3">
+        <button type="button" class="mg-opt b1" data-v="1">N1<small>cột い</small></button>
+        <button type="button" class="mg-opt b2" data-v="2">N2<small>cột え + đb</small></button>
+        <button type="button" class="mg-opt b3" data-v="3">N3<small>する / 来る</small></button>
+      </div>
+    `;
+  } else if (item.type === "g3") {
+    body = `
+      <div class="stage-prompt">Đây là tính từ <b>đuôi い</b> hay <b>đuôi な</b>?</div>
+      <div class="stage-box">
+        <div class="stage-word">${rubyHtml(item.w, item.r)}</div>
+        <div class="stage-mean">Nghĩa: ${item.m}</div>
+      </div>
+      <div class="mg-opts">
+        <button type="button" class="mg-opt ti" data-v="i">ĐUÔI い<small>giữ い + N</small></button>
+        <button type="button" class="mg-opt tna" data-v="na">ĐUÔI な<small>thêm な + N</small></button>
+      </div>
+    `;
+  } else {
+    body = `
+      <div class="stage-prompt">Chạm thẻ theo đúng thứ tự tiếng Nhật (N chính ở ô cuối!)</div>
+      <div class="stage-box">
+        <div class="np-vi-phrase">${item.viPre}<span class="np-vi-head">${item.viHead}</span><span class="np-vi-mod">${item.viMod}</span></div>
+        <div class="np-slots" id="npSlots"></div>
+      </div>
+      <div class="np-tip hidden" id="npTip"></div>
+      <div class="np-pool" id="npPool"></div>
+      <div class="np-actions">
+        <button type="button" class="btn sec" id="npClear">Xóa</button>
+        <button type="button" class="btn primary-mc" id="npCheck" disabled>Kiểm tra ✓</button>
+      </div>
+    `;
+  }
+
+  vp.innerHTML = `<div class="play-card">${mgHeaderHtml()}${body}<div class="mg-fb" id="mgFb"></div></div>`;
+  document.getElementById("mgBack").addEventListener("click", () => showTab("vGames"));
+
+  if (item.type === "g4") {
+    renderG4Board();
+  } else {
+    vp.querySelectorAll(".mg-opt").forEach(b => b.addEventListener("click", () => answerGame(b.dataset.v, b)));
+  }
+  window.scrollTo(0, 0);
+}
+
+function renderG4Board() {
+  const s = mgState, item = s.deck[s.i];
+  const slotsEl = document.getElementById("npSlots");
+  const poolEl = document.getElementById("npPool");
+  const usedIds = new Set(s.built.filter(Boolean).map(x => x.id));
+
+  slotsEl.innerHTML = item.slots.map((sl, idx) => {
+    const pick = s.built[idx];
+    const cls = `np-slot ${sl.isHead ? "head-slot" : ""} ${pick ? "filled" : ""}`;
+    const btn = `<button type="button" class="${cls}" data-si="${idx}">
+      <span class="np-slot-lbl">${idx + 1}. ${sl.lbl}</span>
+      <span class="np-slot-val">${pick ? rubyHtml(pick.w, pick.r) : "？"}</span>
+    </button>`;
+    return idx < item.slots.length - 1 ? btn + `<span class="seg-arr" style="align-self:center;font-size:18px;">+</span>` : btn;
+  }).join("");
+
+  poolEl.innerHTML = item.tiles.map(t => `<button type="button" class="np-chip" data-tid="${t.id}" ${usedIds.has(t.id) ? "disabled" : ""}>${rubyHtml(t.w, t.r)}</button>`).join("");
+
+  const checkBtn = document.getElementById("npCheck");
+  checkBtn.disabled = s.built.some(x => !x);
+
+  slotsEl.querySelectorAll(".np-slot").forEach(b => b.addEventListener("click", () => {
+    if (s.answered) return;
+    const idx = Number(b.dataset.si);
+    if (s.built[idx]) { s.built[idx] = null; document.getElementById("npTip").classList.add("hidden"); renderG4Board(); }
+  }));
+  poolEl.querySelectorAll(".np-chip").forEach(b => b.addEventListener("click", () => {
+    if (s.answered) return;
+    const tile = item.tiles.find(t => t.id === b.dataset.tid);
+    const emptyIdx = s.built.findIndex(x => !x);
+    if (emptyIdx === -1 || !tile) return;
+    // Gentle instant guidance if learner drops the Head Noun into slot 1!
+    const tipEl = document.getElementById("npTip");
+    if (emptyIdx === 0 && tile.isHead) {
+      tipEl.textContent = `Mẹo: "${item.viHead}" (${tile.w}) là danh từ chính → luôn đặt ở Ô CUỐI!`;
+      tipEl.classList.remove("hidden");
+      b.style.animation = "mgShake .28s ease";
+      setTimeout(() => { b.style.animation = ""; }, 300);
+      return;
+    }
+    tipEl.classList.add("hidden");
+    s.built[emptyIdx] = tile;
+    renderG4Board();
+  }));
+  document.getElementById("npClear").onclick = () => {
+    if (s.answered) return;
+    s.built = new Array(item.slots.length).fill(null);
+    document.getElementById("npTip").classList.add("hidden");
+    renderG4Board();
+  };
+  checkBtn.onclick = () => {
+    if (s.answered || s.built.some(x => !x)) return;
+    answerGame(s.built.map(x => x.w).join(""), null);
+  };
+}
+
+function answerGame(val, clickedBtn) {
+  const s = mgState;
+  if (s.answered) return;
+  s.answered = true;
+  const item = s.deck[s.i];
+  let ok = false, title = "", desc = "", sub = "";
+
+  if (item.type === "g1") {
+    ok = val === item.ans;
+    const slot = document.getElementById("mgSlot");
+    if (slot) { slot.textContent = item.ans; slot.className = "seg ans"; }
+    document.querySelectorAll("#vPlay .mg-opt").forEach(b => {
+      b.disabled = true;
+      if (b.dataset.v === item.ans) b.classList.add("ok");
+      else if (b === clickedBtn && !ok) b.classList.add("bad");
+    });
+    title = ok ? `✓ Chính xác: ${item.fullOut}` : `✗ Đúng là: ${item.fullOut}`;
+    desc = `${item.masu} (${item.masuR}) → ${item.dispOut}`;
+    sub = item.note;
+  } else if (item.type === "g2") {
+    ok = Number(val) === item.grp;
+    document.querySelectorAll("#vPlay .mg-opt").forEach(b => {
+      b.disabled = true;
+      if (Number(b.dataset.v) === item.grp) b.classList.add("ok");
+      else if (b === clickedBtn && !ok) b.classList.add("bad");
+    });
+    title = ok ? `✓ Nhóm ${item.grp}` : `✗ Đúng là Nhóm ${item.grp}`;
+    desc = `${item.masu} (${item.masuR}) → ${item.fullOut} (${item.fullOutR})`;
+    sub = item.note;
+  } else if (item.type === "g3") {
+    ok = val === item.t;
+    document.querySelectorAll("#vPlay .mg-opt").forEach(b => {
+      b.disabled = true;
+      if (b.dataset.v === item.t) b.classList.add("ok");
+      else if (b === clickedBtn && !ok) b.classList.add("bad");
+    });
+    title = ok ? `✓ Đuôi ${item.t}${item.isTrap ? " (bắt trúng bẫy!)" : ""}` : `✗ Đây là đuôi ${item.t}`;
+    desc = `${rubyHtml(item.w, item.r)} → ${rubyHtml(item.aff, item.affR)} (${item.sm} ${item.m})`;
+    sub = `Phủ định: ${item.neg}`;
+  } else {
+    ok = val === item.ansW;
+    document.querySelectorAll("#npSlots .np-slot").forEach((el, idx) => {
+      el.classList.add(ok ? "ok" : (s.built[idx] && s.built[idx].w === item.slots[idx].w ? "ok" : "bad"));
+    });
+    document.querySelectorAll("#npPool .np-chip, #npClear, #npCheck").forEach(el => { el.disabled = true; });
+    title = ok ? `✓ ${item.ansW}` : `✗ Đúng là: ${item.ansW}`;
+    desc = `${item.viPre}${item.viHead}${item.viMod} → ${item.ansR}`;
+    sub = item.tip || `Thứ tự Nhật: phần mô tả trước → "${item.viHead}" cuối`;
+  }
+
+  if (ok) { s.ok++; s.combo++; s.maxCombo = Math.max(s.maxCombo, s.combo); }
+  else { s.bad++; s.combo = 0; s.wrongs.push(item); }
+
+  const fb = document.getElementById("mgFb");
+  fb.className = "mg-fb show " + (ok ? "ok" : "bad");
+  fb.innerHTML = `
+    <div class="mg-fb-head">
+      <span>${title}</span>
+    </div>
+    <div class="mg-fb-desc">${desc}</div>
+    ${sub ? `<div class="mg-fb-sub">${sub}</div>` : ""}
+    <button type="button" class="btn mg-next ${ok ? "ok-btn" : ""}" id="mgNext">${s.i + 1 >= s.deck.length ? "Xem kết quả" : "Câu tiếp theo →"}</button>
+  `;
+  document.getElementById("mgNext").addEventListener("click", () => {
+    if (s.i + 1 >= s.deck.length) finishGame();
+    else { s.i++; renderGameQ(); }
+  });
+}
+
+function finishGame() {
+  const s = mgState;
+  const total = s.deck.length;
+  const stars = starsOf(s.ok, total);
+  if (!s.isRetry) {
+    const p = loadGameProg();
+    const key = progKey(s.game, s.lvl);
+    const prev = p[key] || { stars: 0, ok: 0, total, maxCombo: 0 };
+    p[key] = {
+      stars: Math.max(prev.stars, stars),
+      ok: Math.max(prev.ok, s.ok),
+      total,
+      maxCombo: Math.max(prev.maxCombo || 0, s.maxCombo),
+      label: `${s.meta.title} — ${s.meta.lvlName}`
+    };
+    saveGameProg(p);
+  }
+  const wrongHtml = s.wrongs.length ? `
+    <h2 style="margin-top:16px;">Câu cần nhớ lại (${s.wrongs.length})</h2>
+    <div>${s.wrongs.slice(0, 15).map(it => {
+      if (it.type === "g1") return `<div class="mg-wrong-item"><b>${it.masu}</b> (${it.masuR}) → <b style="color:var(--ok)">${it.dispOut}</b> <span class="muted">(${it.mean})</span></div>`;
+      if (it.type === "g2") return `<div class="mg-wrong-item"><b>${it.masu}</b> → <b style="color:var(--ok)">Nhóm ${it.grp}</b> <span class="muted">(${it.note})</span></div>`;
+      if (it.type === "g3") return `<div class="mg-wrong-item"><b>${it.w}</b> (${it.r}) → <b style="color:var(--ok)">đuôi ${it.t}</b> <span class="muted">(${it.aff})</span></div>`;
+      return `<div class="mg-wrong-item"><b>${it.viPre}${it.viHead}${it.viMod}</b> → <b style="color:var(--ok)">${it.ansW}</b> <span class="muted">(${it.ansR})</span></div>`;
+    }).join("")}</div>` : "";
+
+  document.getElementById("vPlay").innerHTML = `
+    <div class="play-card">
+      <div class="stage-prompt">${s.meta.title} · ${s.meta.lvlName}</div>
+      <div class="mg-done-stars" style="color:${stars ? "#d97706" : "#94a3b8"}">${starsStr(stars)}</div>
+      <div style="text-align:center;font-size:24px;font-weight:800;">${s.ok} / ${total} câu đúng</div>
+      <div style="text-align:center;color:var(--muted);margin-top:4px;font-size:13.5px;">Combo cao nhất: 🔥 ${s.maxCombo}</div>
+      <div class="mg-done-btns">
+        ${s.wrongs.length ? `<button type="button" class="btn wide" id="mgRetryWrong">Chơi lại ${s.wrongs.length} câu sai</button>` : ""}
+        ${s.meta.next && !s.isRetry ? `<button type="button" class="btn ${s.wrongs.length ? "" : "wide"}" id="mgNextLvl">Màn tiếp theo →</button>` : ""}
+        <button type="button" class="btn sec" id="mgReplay">Chơi lại màn này</button>
+        <button type="button" class="btn sec" id="mgHubBack">Chọn game / màn khác</button>
+      </div>
+      ${wrongHtml}
+    </div>
+  `;
+  const rw = document.getElementById("mgRetryWrong");
+  if (rw) rw.addEventListener("click", () => startGame(s.game, s.lvl, shuffle(s.wrongs)));
+  const nl = document.getElementById("mgNextLvl");
+  if (nl) nl.addEventListener("click", () => startGame(s.game, s.meta.next));
+  document.getElementById("mgReplay").addEventListener("click", () => startGame(s.game, s.lvl));
+  document.getElementById("mgHubBack").addEventListener("click", () => showTab("vGames"));
+  window.scrollTo(0, 0);
+}
+
+function renderGameProg() {
+  const p = loadGameProg();
+  const entries = Object.entries(p);
+  const el = document.getElementById("gameProgBody");
+  if (!entries.length) { el.innerHTML = `<div class="muted">Chưa có thành tích Mini Game. Hãy chơi 1 màn để mở sao!</div>`; return; }
+  el.innerHTML = `<div class="table-scroll"><table><thead><tr><th>Game / Màn</th><th>Điểm cao nhất</th><th>Combo</th><th>Sao</th></tr></thead><tbody>` +
+    entries.map(([, x]) => `<tr><td>${x.label}</td><td>${x.ok}/${x.total}</td><td>🔥 ${x.maxCombo || 0}</td><td class="mg-stars">${starsStr(x.stars)}</td></tr>`).join("") +
+    `</tbody></table></div>`;
+}
+document.getElementById("clearGameBtn").addEventListener("click", () => {
+  if (confirm("Đặt lại toàn bộ sao Mini Game?")) { localStorage.removeItem("n5_game_prog"); renderGameProg(); renderGameHub(); }
+});
+
+renderGameHub();
+showTab("vRules");
 </script>
 </body>
 </html>
